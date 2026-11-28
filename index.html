@@ -6,18 +6,19 @@
 
   <title>Quantum Machine</title>
 
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e11d48' d='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
   <header>
-    <div class="logo">QUANTUM<span>.</span></div>
+    <a class="logo" href="index.html">QUANTUM<span>.</span></a>
 
     <nav>
-      <a href="#home">Home</a>
-      <a href="#library">Library</a>
-      <a href="#about">About</a>
+      <a href="index.html#home">Home</a>
+      <a href="index.html#library">Library</a>
+      <a href="index.html#about">About</a>
     </nav>
   </header>
 
@@ -35,83 +36,14 @@
   <section class="library" id="library">
     <div class="library-head">
       <h2>The <span>Library</span></h2>
-      <p>Pick a book from the shelf and open it. Every volume is ready to read.</p>
+      <p>Pick a book from the shelf. Each one opens on its own page.</p>
     </div>
 
-    <div class="shelf">
-      <button class="book" type="button" data-title="The Quantum Hour"
-        data-author="A. Nova"
-        data-text="The lab lights were off, but the machine was still humming. Somewhere between one measurement and the next, the room had become a different room, and Mira was the only one who noticed.
+    <div class="shelf" id="shelf"></div>
 
-She wrote the reading down twice: once in the notebook, and once in the margin of a book she had not opened in years. The numbers matched. That was the frightening part.
-
-This is placeholder text — swap it for the real opening chapter.">
-        <span class="book-spine"></span>
-        <span class="book-title">The Quantum Hour</span>
-        <span class="book-author">A. Nova</span>
-      </button>
-
-      <button class="book" type="button" data-title="Red Static"
-        data-author="J. Vela"
-        data-text="The radio had been dead for eleven years, which is why nobody in the building believed the voice reading the weather report at 3 a.m.
-
-It read the weather for a city that had not been built yet. It sounded, remarkably, like the weather outside.
-
-This is placeholder text — swap it for the real opening chapter.">
-        <span class="book-spine"></span>
-        <span class="book-title">Red Static</span>
-        <span class="book-author">J. Vela</span>
-      </button>
-
-      <button class="book" type="button" data-title="Notes on Gravity"
-        data-author="S. Okonkwo"
-        data-text="Gravity is only a rumour until something falls. That was the first line of the notebook, underlined three times, though nobody remembers who wrote it.
-
-The second line was better: nothing falls forever, or we would have noticed by now.
-
-This is placeholder text — swap it for the real opening chapter.">
-        <span class="book-spine"></span>
-        <span class="book-title">Notes on Gravity</span>
-        <span class="book-author">S. Okonkwo</span>
-      </button>
-
-      <button class="book" type="button" data-title="The Last Terminal"
-        data-author="K. Ibarra"
-        data-text="There were nine terminals in the basement. Eight of them were blank. The ninth had been typing on its own since Tuesday, and it was writing, patiently, the manual for a machine they had not invented.
-
-Page one was already correct.
-
-This is placeholder text — swap it for the real opening chapter.">
-        <span class="book-spine"></span>
-        <span class="book-title">The Last Terminal</span>
-        <span class="book-author">K. Ibarra</span>
-      </button>
-
-      <button class="book" type="button" data-title="Main Book"
-        data-author="A. Christian"
-        data-text="Selamat Datang di Quantum Machine!
-Halo, para pembaca! 👋. 
-
-Selamat datang di Quantum Machine, sebuah ruang digital untuk berbagi ide, kreativitas, teknologi, dan berbagai hal menarik lainnya. Website ini dibuat sebagai tempat untuk bereksplorasi, belajar, dan menuangkan berbagai pemikiran.
-
-Terima kasih sudah berkunjung. Selamat menjelajahi Quantum Machine! 🚀.">
-        <span class="book-spine"></span>
-        <span class="book-title">Main Book</span>
-        <span class="book-author">A. Christian</span>
-      </button>
-
-      <button class="book" type="button" data-title="Night Signals"
-        data-author="R. Lindqvist"
-        data-text="The tower broadcast to nobody for fifty years, and then one clear night it received an answer.
-
-The answer was three words long. Two of them were names, and one of the names was hers.
-
-This is placeholder text — swap it for the real opening chapter.">
-        <span class="book-spine"></span>
-        <span class="book-title">Night Signals</span>
-        <span class="book-author">R. Lindqvist</span>
-      </button>
-    </div>
+    <p class="shelf-note">
+      <span id="book-count">0</span> books on the shelf.
+    </p>
   </section>
 
   <footer id="about">
@@ -119,24 +51,7 @@ This is placeholder text — swap it for the real opening chapter.">
     All rights reserved.
   </footer>
 
-  <div class="reader" id="reader" aria-hidden="true">
-    <div class="reader-backdrop" data-close></div>
-
-    <div class="reader-panel" role="dialog" aria-modal="true" aria-labelledby="reader-title">
-      <div class="reader-top">
-        <div>
-          <p class="reader-kicker">Now reading</p>
-          <h3 id="reader-title">Book title</h3>
-          <p class="reader-author" id="reader-author">Author</p>
-        </div>
-
-        <button class="reader-close" type="button" aria-label="Close book" data-close>×</button>
-      </div>
-
-      <div class="reader-body" id="reader-body"></div>
-    </div>
-  </div>
-
+  <script src="books.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

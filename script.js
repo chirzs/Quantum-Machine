@@ -1,4 +1,4 @@
-// QUANTUM MACHINE — JAVASCRIPT
+// QUANTUM MACHINE — HOME PAGE
 
 console.log("Quantum Machine initialized.");
 
@@ -9,57 +9,33 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
-// --- Library: open a book in the reader ---
-const reader = document.querySelector("#reader");
-const readerTitle = document.querySelector("#reader-title");
-const readerAuthor = document.querySelector("#reader-author");
-const readerBody = document.querySelector("#reader-body");
-const books = document.querySelectorAll(".book");
+// --- Library shelf: one card per book, each linking to its own page ---
+const shelf = document.querySelector("#shelf");
+const books = window.BOOKS || [];
 
-let lastFocused = null;
+if (shelf) {
+  books.forEach((book) => {
+    const card = document.createElement("a");
+    card.className = "book";
+    card.href = "book.html?b=" + encodeURIComponent(book.slug);
 
-function openBook(book) {
-  if (!reader) return;
+    const spine = document.createElement("span");
+    spine.className = "book-spine";
 
-  lastFocused = book;
+    const title = document.createElement("span");
+    title.className = "book-title";
+    title.textContent = book.title;
 
-  readerTitle.textContent = book.dataset.title || "Untitled";
-  readerAuthor.textContent = book.dataset.author || "Unknown author";
-  readerBody.textContent = book.dataset.text || "This book is still empty.";
-  readerBody.scrollTop = 0;
+    const author = document.createElement("span");
+    author.className = "book-author";
+    author.textContent = book.author;
 
-  reader.classList.add("is-open");
-  reader.setAttribute("aria-hidden", "false");
-  document.body.classList.add("is-reading");
-
-  const closeBtn = reader.querySelector(".reader-close");
-  if (closeBtn) closeBtn.focus();
-}
-
-function closeBook() {
-  if (!reader) return;
-
-  reader.classList.remove("is-open");
-  reader.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("is-reading");
-
-  if (lastFocused) lastFocused.focus();
-}
-
-books.forEach((book) => {
-  book.addEventListener("click", () => openBook(book));
-});
-
-if (reader) {
-  reader.querySelectorAll("[data-close]").forEach((el) => {
-    el.addEventListener("click", closeBook);
+    card.append(spine, title, author);
+    shelf.append(card);
   });
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && reader.classList.contains("is-open")) {
-      closeBook();
-    }
-  });
+  const count = document.querySelector("#book-count");
+  if (count) count.textContent = books.length;
 }
 
 // Simple entrance animation
