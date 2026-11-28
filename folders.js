@@ -1,7 +1,8 @@
 // QUANTUM MACHINE — FOLDER PAGE
 //
 // The sixteen books filed four to a drawer. Every folder is a single long
-// pane; the books themselves are still shown on the two shelf pages.
+// pane; opening it lists its four files, each one a long pane of its own
+// that opens the book directly.
 
 console.log("Quantum Machine folder page ready.");
 
@@ -29,13 +30,42 @@ function shelfUrl(startIndex) {
   return (startIndex < 8 ? "library.html" : "library-2.html") + "#library";
 }
 
+function buildFile(book) {
+  const item = document.createElement("li");
+
+  const link = document.createElement("a");
+  link.className = "folder-file";
+  link.href = "book.html?b=" + encodeURIComponent(book.slug);
+
+  const title = document.createElement("span");
+  title.className = "folder-file-title";
+  title.textContent = book.title;
+
+  const author = document.createElement("span");
+  author.className = "folder-file-author";
+  author.textContent = book.author;
+
+  const go = document.createElement("span");
+  go.className = "folder-file-go";
+  go.textContent = "Read →";
+
+  link.append(title, author, go);
+  item.append(link);
+
+  return item;
+}
+
 function buildFolder(folder, index) {
   const start = index * PER_FOLDER;
   const group = books.slice(start, start + PER_FOLDER);
 
-  const link = document.createElement("a");
-  link.className = "folder";
-  link.href = shelfUrl(start);
+  const wrap = document.createElement("div");
+  wrap.className = "folder-wrap";
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "folder";
+  toggle.setAttribute("aria-expanded", "false");
 
   const number = document.createElement("span");
   number.className = "folder-index";
@@ -63,18 +93,49 @@ function buildFolder(folder, index) {
   tail.className = "folder-tail";
   tail.textContent = first ? "Starts with " + first.title : "Empty";
 
+  const hint = document.createElement("span");
+  hint.className = "folder-hint";
+  hint.textContent = "Files";
+
   const arrow = document.createElement("span");
   arrow.className = "folder-arrow";
   arrow.setAttribute("aria-hidden", "true");
   arrow.textContent = "→";
 
-  link.append(number, body, count, tail, arrow);
-  link.setAttribute(
+  toggle.append(number, body, count, tail, hint, arrow);
+
+  const files = document.createElement("ul");
+  files.className = "folder-files";
+  files.id = "folder-files-" + (index + 1);
+  files.hidden = true;
+
+  group.forEach((book) => files.append(buildFile(book)));
+
+  const more = document.createElement("li");
+  const moreLink = document.createElement("a");
+  moreLink.className = "folder-file";
+  moreLink.href = shelfUrl(start);
+  moreLink.innerHTML =
+    '<span class="folder-file-title">Browse the whole shelf</span>' +
+    '<span class="folder-file-go">Open →</span>';
+  more.append(moreLink);
+  files.append(more);
+
+  toggle.setAttribute("aria-controls", files.id);
+  toggle.setAttribute(
     "aria-label",
-    folder.name + ": " + (group.length || 0) + " books, opens the shelf"
+    folder.name + ": " + group.length + " files"
   );
 
-  return link;
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    files.hidden = open;
+  });
+
+  wrap.append(toggle, files);
+
+  return wrap;
 }
 
 if (list) {

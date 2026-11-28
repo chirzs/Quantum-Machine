@@ -1336,191 +1336,102 @@ nav a.is-current::after {
   --accent-deep-rgb: 194, 65, 12;
 }
 
-/* --- The black hole --- */
+/* --- The black hole: a Gargantua-style lensed accretion disk --- */
 .blackhole {
-  --bh-size: clamp(280px, 54vmin, 580px);
+  --bh-size: clamp(300px, 56vmin, 620px);
   position: absolute;
-  top: 44%;
-  left: 79%;
+  top: 45%;
+  left: 78%;
   width: var(--bh-size);
   height: var(--bh-size);
   transform: translate(-50%, -50%) translate3d(var(--bh-x, 0px), var(--bh-y, 0px), 0);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   opacity: 1;
   pointer-events: none;
-  perspective: 1100px;
-  perspective-origin: 50% 46%;
-  filter: drop-shadow(0 0 34px rgba(var(--accent-rgb), 0.32));
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
 }
 
+/* A slow three-dimensional sway: the whole hole tips toward the viewer */
 .bh-drift {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  animation: bh-drift 44s ease-in-out infinite alternate;
+  animation: bh-drift 48s ease-in-out infinite alternate;
 }
 
-/* A slow three-dimensional sway: the whole hole tips toward the viewer */
 @keyframes bh-drift {
-  0%   { transform: translate3d(-3%, 1%, 0) rotateX(7deg) rotateY(-10deg) rotateZ(-2deg); }
-  50%  { transform: translate3d(2%, -4%, 0) rotateX(-5deg) rotateY(5deg) rotateZ(1deg); }
-  100% { transform: translate3d(5%, 3%, 0) rotateX(6deg) rotateY(12deg) rotateZ(4deg); }
+  0%   { transform: rotateX(4deg) rotateY(-6deg) rotateZ(-1.2deg); }
+  50%  { transform: rotateX(-3deg) rotateY(3deg) rotateZ(0.6deg); }
+  100% { transform: rotateX(3deg) rotateY(7deg) rotateZ(1.4deg); }
 }
 
-/* Soft gravity glow */
-.bh-halo {
-  position: absolute;
-  inset: 4%;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgba(var(--accent-rgb), 0.62),
-    rgba(var(--accent-rgb), 0.2) 46%,
-    transparent 74%
-  );
-  filter: blur(18px);
-  animation: bh-breathe 9s ease-in-out infinite;
+.bh-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The disk takes the active theme colour; the photon ring stays a hot
+   white-gold so it never blends into the disk. */
+.bh-stop-fade   { stop-color: rgba(var(--accent-rgb), 0); }
+.bh-stop-deep   { stop-color: rgba(var(--accent-deep-rgb), 0.9); }
+.bh-stop-accent { stop-color: rgba(var(--accent-rgb), 1); }
+.bh-stop-bright { stop-color: rgba(var(--accent-bright-rgb), 1); }
+.bh-stop-hot    { stop-color: #fff6dc; }
+
+.bh-stroke-hot    { stroke: #fff8e6; }
+.bh-stroke-bright { stroke: rgba(var(--accent-bright-rgb), 1); }
+.bh-stroke-accent { stroke: rgba(var(--accent-rgb), 0.85); }
+.bh-stroke-halo   { stroke: rgba(var(--accent-rgb), 0.55); }
+
+.bh-glow {
+  animation: bh-breathe 11s ease-in-out infinite;
+  transform-origin: 200px 200px;
 }
 
 @keyframes bh-breathe {
-  0%, 100% { opacity: 0.55; transform: scale(0.95); }
-  50%      { opacity: 0.95; transform: scale(1.06); }
-}
-
-/* Accretion discs */
-.bh-disk {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(9px) saturate(165%);
-  mix-blend-mode: screen;
-  -webkit-mask-image: radial-gradient(closest-side, transparent 44%, #000 56%, #000 76%, transparent 88%);
-  mask-image: radial-gradient(closest-side, transparent 44%, #000 56%, #000 76%, transparent 88%);
-  animation: bh-spin 22s linear infinite;
-}
-
-/* The disc is tipped away from the camera, so it reads as a plane in space */
-.bh-disk-front {
-  inset: 8%;
-  transform: rotateX(58deg);
-  animation-name: bh-spin-tilt;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(var(--accent-deep-rgb), 0.85) 55deg,
-    rgba(var(--accent-bright-rgb), 0.8) 125deg,
-    rgba(var(--accent-rgb), 0.9) 205deg,
-    rgba(var(--accent-deep-rgb), 0.35) 285deg,
-    transparent 348deg
-  );
-}
-
-.bh-disk-back {
-  inset: 0;
-  opacity: 0.5;
-  filter: blur(20px) saturate(140%);
-  transform: rotateX(58deg);
-  animation-name: bh-spin-tilt;
-  animation-duration: 36s;
-  animation-direction: reverse;
-  background: conic-gradient(
-    from 120deg,
-    transparent 0deg,
-    rgba(var(--accent-rgb), 0.6) 90deg,
-    rgba(var(--accent-bright-rgb), 0.42) 180deg,
-    rgba(var(--accent-deep-rgb), 0.55) 260deg,
-    transparent 360deg
-  );
-  animation-delay: 0s;
-}
-
-@keyframes bh-spin {
-  to { transform: rotate(360deg); }
-}
-
-/* Same spin, keeping the disc's tilt so the plane holds in 3D */
-@keyframes bh-spin-tilt {
-  from { transform: rotateX(58deg) rotate(0deg); }
-  to   { transform: rotateX(58deg) rotate(360deg); }
-}
-
-/* Lensing ring, seen almost edge-on */
-.bh-lens {
-  position: absolute;
-  inset: 16%;
-  border-radius: 50%;
-  border: 1px solid rgba(var(--accent-bright-rgb), 0.55);
-  box-shadow:
-    0 0 24px rgba(var(--accent-bright-rgb), 0.45),
-    inset 0 0 22px rgba(var(--accent-rgb), 0.35);
-  transform: rotateX(74deg) rotate(-16deg) translateZ(46px);
-  animation: bh-glint 14s ease-in-out infinite;
-}
-
-@keyframes bh-glint {
-  0%, 100% { opacity: 0.4; }
+  0%, 100% { opacity: 0.6; }
   50%      { opacity: 0.95; }
 }
 
-/* Dark core with a glowing rim, lit slightly off-centre like a sphere */
-.bh-core {
-  position: absolute;
-  inset: 30%;
-  border-radius: 50%;
-  transform: translateZ(74px);
-  background:
-    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.12), transparent 44%),
-    radial-gradient(circle at 50% 50%, #000 58%, #010003 80%, #000 100%);
-  box-shadow:
-    0 0 0 1px rgba(var(--accent-bright-rgb), 0.45),
-    0 0 54px 8px rgba(var(--accent-rgb), 0.5),
-    0 0 140px 34px rgba(var(--accent-rgb), 0.22);
+.bh-arc-far,
+.bh-arc-near {
+  animation: bh-shimmer 12s ease-in-out infinite;
 }
 
-/* Sparks orbiting the hole */
-.bh-orbit {
-  position: absolute;
-  inset: 8%;
-  border-radius: 50%;
-  transform: rotateX(58deg);
-  animation: bh-spin-tilt 26s linear infinite;
-}
-
-.bh-orbit-b {
-  inset: -2%;
-  animation-duration: 38s;
+.bh-arc-near {
   animation-direction: reverse;
 }
 
-.bh-spark {
-  position: absolute;
-  top: -3px;
-  left: calc(50% - 3px);
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 12px 3px rgba(var(--accent-bright-rgb), 0.9);
+@keyframes bh-shimmer {
+  0%, 100% { opacity: 0.72; }
+  50%      { opacity: 1; }
 }
 
-.bh-spark-two {
-  top: auto;
-  bottom: -3px;
-  left: 32%;
-  opacity: 0.75;
-  transform: scale(0.75);
+/* The photon ring: thin, continuous and the brightest thing in frame */
+.bh-photon {
+  animation: bh-photon 7s ease-in-out infinite;
+  transform-origin: 200px 200px;
+}
+
+@keyframes bh-photon {
+  0%, 100% { opacity: 0.9; }
+  50%      { opacity: 1; }
 }
 
 /* The hole sits further out on inner pages so the text stays clear */
 .library-body .blackhole {
-  top: 26%;
-  left: 88%;
-  opacity: 0.6;
+  top: 23%;
+  left: 87%;
+  opacity: 0.9;
 }
 
 .book-body .blackhole {
-  top: 30%;
+  top: 29%;
   left: 91%;
-  opacity: 0.5;
+  opacity: 0.78;
 }
 
 /* --- Extra decoration: floating stars + shooting stars --- */
@@ -1613,17 +1524,17 @@ nav a.is-current::after {
 
 
   .blackhole {
-    --bh-size: clamp(240px, 78vmin, 420px);
-    top: 30%;
+    --bh-size: clamp(270px, 92vmin, 470px);
+    top: 34%;
     left: 50%;
-    opacity: 0.62;
+    opacity: 0.92;
   }
 
   .library-body .blackhole,
   .book-body .blackhole {
-    top: 18%;
-    left: 72%;
-    opacity: 0.4;
+    top: 12%;
+    left: 84%;
+    opacity: 0.45;
   }
 
   .deco-star-b,
@@ -1639,10 +1550,10 @@ nav a.is-current::after {
 /* --- Calm version: the hole still glows, nothing moves --- */
 @media (prefers-reduced-motion: reduce) {
   .bh-drift,
-  .bh-halo,
-  .bh-disk,
-  .bh-lens,
-  .bh-orbit,
+  .bh-glow,
+  .bh-photon,
+  .bh-arc-far,
+  .bh-arc-near,
   .deco-star,
   .deco-shoot {
     animation: none;
@@ -1727,18 +1638,6 @@ nav a.is-current::after {
     radial-gradient(ellipse 60% 40% at 12% 108%, rgba(var(--accent-deep-rgb), 0.28), transparent 70%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
   background-attachment: fixed;
-}
-
-:root[data-theme="merge"] .bh-disk-front {
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(var(--mix-a), 0.85) 60deg,
-    rgba(var(--accent-bright-rgb), 0.75) 130deg,
-    rgba(var(--mix-b), 0.85) 210deg,
-    rgba(var(--accent-deep-rgb), 0.4) 290deg,
-    transparent 348deg
-  );
 }
 
 /* --- Navigation: moving liquid glass pills --- */
@@ -2091,30 +1990,6 @@ body.settings-open .settings-backdrop {
   box-shadow: 0 0 10px var(--glow);
 }
 
-/* --- Event horizon: the bright rim around the dark core --- */
-.bh-horizon {
-  position: absolute;
-  inset: 22%;
-  border-radius: 50%;
-  transform: translateZ(62px);
-  background: radial-gradient(
-    closest-side,
-    transparent 58%,
-    rgba(var(--accent-bright-rgb), 1) 74%,
-    rgba(var(--accent-rgb), 0.72) 84%,
-    transparent 96%
-  );
-  box-shadow:
-    0 0 42px 6px rgba(var(--accent-rgb), 0.55),
-    inset 0 0 30px 3px rgba(var(--accent-bright-rgb), 0.34);
-  animation: bh-horizon 6.5s ease-in-out infinite;
-}
-
-@keyframes bh-horizon {
-  0%, 100% { opacity: 0.6; transform: translateZ(62px) scale(0.99) rotate(0deg); }
-  50%      { opacity: 1; transform: translateZ(62px) scale(1.02) rotate(2deg); }
-}
-
 /* --- Constellations --- */
 .constellations {
   position: absolute;
@@ -2258,8 +2133,7 @@ body.settings-open .settings-backdrop {
 @media (prefers-reduced-motion: reduce) {
   nav a,
   .settings-toggle::before,
-  .constellation,
-  .bh-horizon {
+  .constellation {
     animation: none;
   }
 
@@ -2342,15 +2216,15 @@ body.settings-open .settings-backdrop {
   pointer-events: none;
 }
 
-.folder:nth-child(2)::before {
+.folder-wrap:nth-child(2) .folder::before {
   animation-delay: -3s;
 }
 
-.folder:nth-child(3)::before {
+.folder-wrap:nth-child(3) .folder::before {
   animation-delay: -6s;
 }
 
-.folder:nth-child(4)::before {
+.folder-wrap:nth-child(4) .folder::before {
   animation-delay: -9s;
 }
 
@@ -2435,7 +2309,7 @@ body.settings-open .settings-backdrop {
 }
 
 .folders-list.is-loaded .folder:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: rgba(var(--accent-bright-rgb), 0.45);
   box-shadow: 0 0 0 1px rgba(var(--accent-bright-rgb), 0.18),
     0 24px 44px -30px rgba(var(--accent-rgb), 0.9);
@@ -2542,5 +2416,129 @@ body.settings-open .settings-backdrop {
 
   .folder {
     transition: none;
+  }
+}
+
+/* --- The header wraps instead of hiding the gear on small screens --- */
+@media (max-width: 700px) {
+  header {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    overflow: visible;
+  }
+
+  header nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 6px;
+    max-width: 100%;
+  }
+}
+
+/* --- A folder opens into its files: one long glass pane per file --- */
+.folder-wrap {
+  display: grid;
+  gap: 8px;
+}
+
+button.folder {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.folder-hint {
+  position: relative;
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.folder[aria-expanded="true"] .folder-arrow {
+  transform: rotate(90deg);
+}
+
+.folder-files {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 6px 34px;
+  list-style: none;
+}
+
+.folder-files[hidden] {
+  display: none;
+}
+
+.folder-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 10px 16px;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  background:
+    linear-gradient(100deg, rgba(var(--accent-rgb), 0.14), rgba(255, 255, 255, 0.04) 52%, rgba(255, 255, 255, 0.015)),
+    rgba(var(--glass-rgb), 0.46);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 16px 32px -30px #000;
+  transition: transform 0.26s ease, border-color 0.26s ease, background-color 0.26s ease;
+}
+
+.folder-file:hover {
+  transform: translateX(3px);
+  border-color: rgba(var(--accent-bright-rgb), 0.45);
+}
+
+.folder-file:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: 2px;
+}
+
+.folder-file-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folder-file-author {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.folder-file-go {
+  flex: 0 0 auto;
+  color: var(--red-bright);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .folder-files {
+    padding-left: 0;
+  }
+
+  .folder-file {
+    min-height: 50px;
+  }
+
+  .folder-file-author {
+    display: none;
   }
 }

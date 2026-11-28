@@ -229,7 +229,13 @@
     }
   }
 
-  // --- The black hole: halo, discs, lensing, event horizon, core, sparks ---
+  // --- The black hole ---
+  //
+  // A Gargantua-style visualization drawn as one SVG: the accretion disk
+  // sits almost edge-on, is lensed up over the top of the shadow and under
+  // it (both light arcs), and a thin, continuous white-gold photon ring
+  // hugs the completely black event horizon. Everything tinted with the
+  // accent variables follows the chosen colour theme.
   function buildBlackHole() {
     var host = document.querySelector(".parallax") || document.body;
 
@@ -238,17 +244,86 @@
     hole.setAttribute("aria-hidden", "true");
     hole.innerHTML =
       '<div class="bh-drift">' +
-      '<div class="bh-halo"></div>' +
-      '<div class="bh-disk bh-disk-back"></div>' +
-      '<div class="bh-disk bh-disk-front"></div>' +
-      '<div class="bh-lens"></div>' +
-      '<div class="bh-core"></div>' +
-      '<div class="bh-horizon"></div>' +
-      '<div class="bh-orbit bh-orbit-a"><span class="bh-spark"></span></div>' +
-      '<div class="bh-orbit bh-orbit-b">' +
-      '<span class="bh-spark"></span>' +
-      '<span class="bh-spark bh-spark-two"></span>' +
-      "</div>" +
+      '<svg class="bh-art" viewBox="0 0 400 400" aria-hidden="true" focusable="false">' +
+      "<defs>" +
+      '<radialGradient id="bhAura">' +
+      '<stop offset="0" class="bh-stop-accent" stop-opacity="0.5"/>' +
+      '<stop offset="0.42" class="bh-stop-accent" stop-opacity="0.13"/>' +
+      '<stop offset="1" class="bh-stop-fade" stop-opacity="0"/>' +
+      "</radialGradient>" +
+      '<linearGradient id="bhDisk" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" class="bh-stop-fade"/>' +
+      '<stop offset="0.08" class="bh-stop-deep"/>' +
+      '<stop offset="0.26" class="bh-stop-accent"/>' +
+      '<stop offset="0.42" class="bh-stop-bright"/>' +
+      '<stop offset="0.5" class="bh-stop-hot"/>' +
+      '<stop offset="0.58" class="bh-stop-bright"/>' +
+      '<stop offset="0.74" class="bh-stop-accent"/>' +
+      '<stop offset="0.92" class="bh-stop-deep"/>' +
+      '<stop offset="1" class="bh-stop-fade"/>' +
+      "</linearGradient>" +
+      '<linearGradient id="bhHotArc" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" class="bh-stop-fade"/>' +
+      '<stop offset="0.2" class="bh-stop-bright"/>' +
+      '<stop offset="0.5" class="bh-stop-hot"/>' +
+      '<stop offset="0.8" class="bh-stop-bright"/>' +
+      '<stop offset="1" class="bh-stop-fade"/>' +
+      "</linearGradient>" +
+      '<filter id="bhSoft" x="-40%" y="-40%" width="180%" height="180%">' +
+      '<feGaussianBlur stdDeviation="7"/>' +
+      "</filter>" +
+      '<filter id="bhSoftWide" x="-40%" y="-40%" width="180%" height="180%">' +
+      '<feGaussianBlur stdDeviation="16"/>' +
+      "</filter>" +
+      '<filter id="bhHalation" x="-50%" y="-50%" width="200%" height="200%">' +
+      '<feGaussianBlur stdDeviation="3.4" result="glow"/>' +
+      "<feMerge>" +
+      '<feMergeNode in="glow"/><feMergeNode in="glow"/>' +
+      '<feMergeNode in="SourceGraphic"/>' +
+      "</feMerge>" +
+      "</filter>" +
+      "</defs>" +
+      // Ambient gravity glow
+      '<circle class="bh-glow" cx="200" cy="200" r="190" fill="url(#bhAura)"/>' +
+      // Far side of the disk, lensed up over the top of the shadow
+      '<g class="bh-arc-far">' +
+      '<path d="M 16 212 C 40 96 116 42 200 42 C 284 42 360 96 384 212" fill="none" ' +
+      'class="bh-stroke-accent" stroke-width="32" stroke-linecap="round" filter="url(#bhSoftWide)" opacity="0.6"/>' +
+      '<path d="M 30 208 C 52 110 122 58 200 58 C 278 58 348 110 370 208" fill="none" ' +
+      'stroke="url(#bhDisk)" stroke-width="13" stroke-linecap="round" filter="url(#bhSoft)" opacity="0.92"/>' +
+      '<path d="M 78 204 C 96 106 144 66 200 66 C 256 66 304 106 322 204" fill="none" ' +
+      'stroke="url(#bhDisk)" stroke-width="16" stroke-linecap="round" filter="url(#bhSoft)" opacity="0.55"/>' +
+      '<path d="M 92 202 C 106 122 148 88 200 88 C 252 88 294 122 308 202" fill="none" ' +
+      'stroke="url(#bhHotArc)" stroke-width="7" stroke-linecap="round" filter="url(#bhHalation)"/>' +
+      "</g>" +
+      // The far half of the disk plane, seen edge-on
+      '<path d="M 22 200 A 178 30 0 0 1 378 200" fill="none" stroke="url(#bhDisk)" ' +
+      'stroke-width="44" stroke-linecap="round" filter="url(#bhSoftWide)" opacity="0.5"/>' +
+      '<path d="M 30 200 A 170 26 0 0 1 370 200" fill="none" stroke="url(#bhDisk)" ' +
+      'stroke-width="10" stroke-linecap="round" opacity="0.8"/>' +
+      // Doppler beaming: the approaching side burns brighter
+      '<ellipse cx="118" cy="200" rx="76" ry="17" fill="url(#bhHotArc)" filter="url(#bhSoft)" opacity="0.45"/>' +
+      // Completely black event horizon
+      '<circle cx="200" cy="200" r="90" fill="#000000"/>' +
+      // The near half of the disk, wrapping in front of the bottom of the shadow
+      '<g class="bh-arc-near">' +
+      '<path d="M 22 200 A 178 30 0 0 0 378 200" fill="none" stroke="url(#bhDisk)" ' +
+      'stroke-width="40" stroke-linecap="round" filter="url(#bhSoftWide)" opacity="0.6"/>' +
+      '<path d="M 30 200 A 170 26 0 0 0 370 200" fill="none" stroke="url(#bhDisk)" ' +
+      'stroke-width="7" stroke-linecap="round" opacity="0.92"/>' +
+      '<path d="M 96 200 C 112 270 152 304 200 304 C 248 304 288 270 304 200" fill="none" ' +
+      'stroke="url(#bhHotArc)" stroke-width="4.5" stroke-linecap="round" filter="url(#bhHalation)" opacity="0.9"/>' +
+      "</g>" +
+      // The photon ring: thin, continuous, brightest, drawn last so the
+      // disk and the shadow can never hide or swallow it
+      '<g class="bh-photon">' +
+      '<circle cx="200" cy="200" r="93" fill="none" class="bh-stroke-halo" stroke-width="16" ' +
+      'filter="url(#bhSoft)" opacity="0.6"/>' +
+      '<circle cx="200" cy="200" r="92" fill="none" stroke="#fff8e6" stroke-width="2.6" ' +
+      'filter="url(#bhHalation)"/>' +
+      '<circle cx="200" cy="200" r="91" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.95"/>' +
+      "</g>" +
+      "</svg>" +
       "</div>";
 
     host.appendChild(hole);
