@@ -10,7 +10,11 @@
   --red: #e11d48;
   --red-bright: #fb7185;
   --red-deep: #9f1239;
-  --glow: rgba(225, 29, 72, 0.55);
+  --accent-rgb: 225, 29, 72;
+  --accent-bright-rgb: 251, 113, 133;
+  --accent-deep-rgb: 159, 18, 57;
+  --on-accent: #ffffff;
+  --glow: rgba(var(--accent-rgb), 0.55);
   --radius: 14px;
   --font: "Inter", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
 }
@@ -27,8 +31,8 @@ html {
 
 body {
   background:
-    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(225, 29, 72, 0.26), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 12% 108%, rgba(159, 18, 57, 0.28), transparent 70%),
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(var(--accent-rgb), 0.26), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 12% 108%, rgba(var(--accent-deep-rgb), 0.28), transparent 70%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
   background-attachment: fixed;
   color: var(--ink);
@@ -55,12 +59,12 @@ body::after {
 body::before {
   background-image:
     radial-gradient(1.5px 1.5px at 12% 18%, #ffffff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 28% 62%, #ffd9df 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 28% 62%, var(--red-bright) 50%, transparent 51%),
     radial-gradient(1px 1px at 41% 12%, #ffffff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 57% 78%, #ffb3c0 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 57% 78%, var(--red-bright) 50%, transparent 51%),
     radial-gradient(1px 1px at 66% 34%, #ffffff 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 74% 8%, #ffffff 50%, transparent 51%),
-    radial-gradient(1px 1px at 83% 55%, #ff8fa3 50%, transparent 51%),
+    radial-gradient(1px 1px at 83% 55%, var(--red-bright) 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 92% 24%, #ffffff 50%, transparent 51%),
     radial-gradient(1px 1px at 6% 88%, #ffffff 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 48% 95%, #ffffff 50%, transparent 51%),
@@ -74,9 +78,9 @@ body::before {
 body::after {
   background-image:
     radial-gradient(2.5px 2.5px at 18% 30%, #ffffff 50%, transparent 51%),
-    radial-gradient(2px 2px at 62% 58%, #fb7185 50%, transparent 51%),
+    radial-gradient(2px 2px at 62% 58%, var(--red-bright) 50%, transparent 51%),
     radial-gradient(2.5px 2.5px at 86% 82%, #ffffff 50%, transparent 51%),
-    radial-gradient(2px 2px at 35% 82%, #e11d48 50%, transparent 51%),
+    radial-gradient(2px 2px at 35% 82%, var(--red) 50%, transparent 51%),
     radial-gradient(1.8px 1.8px at 71% 16%, #ffffff 50%, transparent 51%);
   animation: twinkle 9s ease-in-out infinite alternate-reverse;
 }
@@ -253,7 +257,7 @@ nav a:hover::after {
   padding: 14px 32px;
   border-radius: 999px;
   background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
-  color: #ffffff;
+  color: var(--on-accent);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -267,7 +271,7 @@ nav a:hover::after {
   content: "";
   width: 11px;
   height: 11px;
-  background: #ffffff;
+  background: var(--on-accent);
   clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
   transition: transform 0.4s ease;
 }
@@ -275,7 +279,7 @@ nav a:hover::after {
 .btn:hover {
   transform: translateY(-3px);
   filter: brightness(1.08);
-  box-shadow: 0 18px 40px -12px rgba(225, 29, 72, 0.95);
+  box-shadow: 0 18px 40px -12px rgba(var(--accent-rgb), 0.95);
 }
 
 .btn:hover::after {
@@ -355,7 +359,7 @@ nav a:hover::after {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background:
-    radial-gradient(ellipse 90% 70% at 100% 0%, rgba(225, 29, 72, 0.18), transparent 65%),
+    radial-gradient(ellipse 90% 70% at 100% 0%, rgba(var(--accent-rgb), 0.18), transparent 65%),
     linear-gradient(160deg, var(--panel), #090406 70%);
   overflow: hidden;
   transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
@@ -402,8 +406,8 @@ nav a:hover::after {
 
 .book:hover {
   transform: translateY(-6px);
-  border-color: rgba(251, 113, 133, 0.45);
-  box-shadow: 0 22px 45px -22px rgba(225, 29, 72, 0.9);
+  border-color: rgba(var(--accent-bright-rgb), 0.45);
+  box-shadow: 0 22px 45px -22px rgba(var(--accent-rgb), 0.9);
 }
 
 .book:hover::after {
@@ -538,8 +542,8 @@ nav a:hover::after {
 
 .book-nav-link:hover {
   transform: translateY(-3px);
-  border-color: rgba(251, 113, 133, 0.45);
-  box-shadow: 0 18px 36px -22px rgba(225, 29, 72, 0.9);
+  border-color: rgba(var(--accent-bright-rgb), 0.45);
+  box-shadow: 0 18px 36px -22px rgba(var(--accent-rgb), 0.9);
 }
 
 .book-nav-link:focus-visible {
@@ -691,15 +695,15 @@ footer span {
   background-image:
     radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
     radial-gradient(1px 1px at 68% 74%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
-    radial-gradient(1.4px 1.4px at 44% 58%, rgba(255, 205, 215, 0.55) 50%, transparent 51%);
+    radial-gradient(1.4px 1.4px at 44% 58%, rgba(var(--accent-bright-rgb), 0.55) 50%, transparent 51%);
   background-size: 220px 220px;
   opacity: 0.8;
 }
 
 .pl-mid {
   background-image:
-    radial-gradient(closest-side, rgba(225, 29, 72, 0.16), transparent 72%),
-    radial-gradient(closest-side, rgba(159, 18, 57, 0.18), transparent 72%);
+    radial-gradient(closest-side, rgba(var(--accent-rgb), 0.16), transparent 72%),
+    radial-gradient(closest-side, rgba(var(--accent-deep-rgb), 0.18), transparent 72%);
   background-size: 640px 640px, 520px 520px;
   background-position: 8% 18%, 78% 62%;
   opacity: 0.9;
@@ -708,7 +712,7 @@ footer span {
 .pl-near {
   background-image:
     radial-gradient(2.4px 2.4px at 30% 25%, rgba(255, 255, 255, 0.9) 50%, transparent 52%),
-    radial-gradient(2px 2px at 76% 56%, rgba(251, 113, 133, 0.85) 50%, transparent 52%),
+    radial-gradient(2px 2px at 76% 56%, rgba(var(--accent-bright-rgb), 0.85) 50%, transparent 52%),
     radial-gradient(1.8px 1.8px at 54% 84%, rgba(255, 255, 255, 0.75) 50%, transparent 52%);
   background-size: 460px 460px;
   opacity: 0.55;
@@ -878,8 +882,8 @@ header::before {
 
 .btn-ghost:hover {
   background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(251, 113, 133, 0.45);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 20px 40px -24px rgba(225, 29, 72, 0.7);
+  border-color: rgba(var(--accent-bright-rgb), 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 20px 40px -24px rgba(var(--accent-rgb), 0.7);
 }
 
 .btn-ghost::after {
@@ -890,8 +894,8 @@ header::before {
 .book,
 .book-nav-link {
   background:
-    radial-gradient(ellipse 90% 70% at 100% 0%, rgba(225, 29, 72, 0.16), transparent 65%),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.012) 45%, rgba(225, 29, 72, 0.05));
+    radial-gradient(ellipse 90% 70% at 100% 0%, rgba(var(--accent-rgb), 0.16), transparent 65%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.012) 45%, rgba(var(--accent-rgb), 0.05));
   border: 1px solid rgba(255, 255, 255, 0.1);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
   backdrop-filter: blur(14px) saturate(150%);
@@ -922,7 +926,7 @@ header::before {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    0 30px 55px -30px rgba(225, 29, 72, 0.75);
+    0 30px 55px -30px rgba(var(--accent-rgb), 0.75);
 }
 
 /* --- Card entrance --- */
@@ -959,7 +963,7 @@ header::before {
   bottom: 0;
   left: 0;
   width: 8px;
-  background: linear-gradient(180deg, rgba(225, 29, 72, 0.5), rgba(159, 18, 57, 0.35));
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.5), rgba(var(--accent-deep-rgb), 0.35));
 }
 
 /* Moving light band */
@@ -972,7 +976,7 @@ header::before {
     100deg,
     transparent 18%,
     rgba(255, 255, 255, 0.07) 42%,
-    rgba(251, 113, 133, 0.16) 52%,
+    rgba(var(--accent-bright-rgb), 0.16) 52%,
     transparent 78%
   );
   transform: translateX(-110%);
@@ -1210,17 +1214,17 @@ nav a.is-current::after {
 
 .library-page-link:hover {
   color: var(--ink);
-  border-color: rgba(251, 113, 133, 0.45);
+  border-color: rgba(var(--accent-bright-rgb), 0.45);
   transform: translateY(-2px);
-  box-shadow: 0 16px 32px -24px rgba(225, 29, 72, 0.9);
+  box-shadow: 0 16px 32px -24px rgba(var(--accent-rgb), 0.9);
 }
 
 .library-page-link.is-active {
   color: var(--ink);
-  border-color: rgba(251, 113, 133, 0.55);
-  background: linear-gradient(150deg, rgba(225, 29, 72, 0.3), rgba(159, 18, 57, 0.18));
+  border-color: rgba(var(--accent-bright-rgb), 0.55);
+  background: linear-gradient(150deg, rgba(var(--accent-rgb), 0.3), rgba(var(--accent-deep-rgb), 0.18));
   box-shadow:
-    0 18px 36px -26px rgba(225, 29, 72, 0.95),
+    0 18px 36px -26px rgba(var(--accent-rgb), 0.95),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
@@ -1237,7 +1241,7 @@ nav a.is-current::after {
 }
 
 .library-page-link.is-active .library-page-index {
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .library-page-range {
@@ -1269,6 +1273,437 @@ nav a.is-current::after {
 
 @media (prefers-reduced-motion: reduce) {
   .library-page-link {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   COLOUR THEMES · LIVING BLACK HOLE · EXTRA DECORATION
+   Red is the default; purple, white and orange are picked from
+   the swatches in the header and remembered on the device.
+   ============================================================ */
+
+/* --- Palettes --- */
+:root[data-theme="purple"] {
+  --bg: #06040b;
+  --bg-soft: #0a0614;
+  --panel: #100a1a;
+  --ink: #f7f2ff;
+  --muted: #ab9cbd;
+  --red: #8b5cf6;
+  --red-bright: #d8b4fe;
+  --red-deep: #5b21b6;
+  --accent-rgb: 139, 92, 246;
+  --accent-bright-rgb: 216, 180, 254;
+  --accent-deep-rgb: 91, 33, 182;
+}
+
+:root[data-theme="white"] {
+  --bg: #040405;
+  --bg-soft: #0b0b0e;
+  --panel: #121216;
+  --ink: #ffffff;
+  --muted: #a5a5b0;
+  --red: #d4d4d8;
+  --red-bright: #ffffff;
+  --red-deep: #6b6b75;
+  --accent-rgb: 214, 214, 219;
+  --accent-bright-rgb: 255, 255, 255;
+  --accent-deep-rgb: 107, 107, 117;
+  --on-accent: #08080a;
+}
+
+:root[data-theme="orange"] {
+  --bg: #0a0503;
+  --bg-soft: #120806;
+  --panel: #180b06;
+  --ink: #fff6ef;
+  --muted: #c2a396;
+  --red: #f97316;
+  --red-bright: #fdba74;
+  --red-deep: #c2410c;
+  --accent-rgb: 249, 115, 22;
+  --accent-bright-rgb: 253, 186, 116;
+  --accent-deep-rgb: 194, 65, 12;
+}
+
+/* --- Theme swatches --- */
+nav {
+  align-items: center;
+}
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 18px;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.theme-dot {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-dot[data-theme-set="red"] {
+  background: radial-gradient(circle at 32% 28%, #ffd9df, #e11d48 58%, #6d0f24);
+}
+
+.theme-dot[data-theme-set="purple"] {
+  background: radial-gradient(circle at 32% 28%, #ede9fe, #8b5cf6 58%, #3b0f7a);
+}
+
+.theme-dot[data-theme-set="white"] {
+  background: radial-gradient(circle at 32% 28%, #ffffff, #d4d4d8 60%, #6b6b75);
+}
+
+.theme-dot[data-theme-set="orange"] {
+  background: radial-gradient(circle at 32% 28%, #ffedd5, #f97316 58%, #7c2d12);
+}
+
+.theme-dot:hover {
+  transform: scale(1.18);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.theme-dot[aria-pressed="true"] {
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 0 0 2px rgba(var(--accent-bright-rgb), 0.35),
+    0 0 14px rgba(var(--accent-rgb), 0.65);
+  transform: scale(1.08);
+}
+
+.theme-dot:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: 3px;
+}
+
+/* --- The black hole --- */
+.blackhole {
+  --bh-size: clamp(280px, 54vmin, 580px);
+  position: absolute;
+  top: 44%;
+  left: 79%;
+  width: var(--bh-size);
+  height: var(--bh-size);
+  transform: translate(-50%, -50%) translate3d(var(--bh-x, 0px), var(--bh-y, 0px), 0);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.bh-drift {
+  position: absolute;
+  inset: 0;
+  animation: bh-drift 44s ease-in-out infinite alternate;
+}
+
+@keyframes bh-drift {
+  0%   { transform: translate3d(-4%, 2%, 0) rotate(-3deg); }
+  50%  { transform: translate3d(3%, -5%, 0) rotate(2deg); }
+  100% { transform: translate3d(6%, 4%, 0) rotate(5deg); }
+}
+
+/* Soft gravity glow */
+.bh-halo {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--accent-rgb), 0.5),
+    rgba(var(--accent-rgb), 0.14) 46%,
+    transparent 74%
+  );
+  filter: blur(22px);
+  animation: bh-breathe 9s ease-in-out infinite;
+}
+
+@keyframes bh-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.95); }
+  50%      { opacity: 0.95; transform: scale(1.06); }
+}
+
+/* Accretion discs */
+.bh-disk {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(11px) saturate(150%);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 44%, #000 56%, #000 76%, transparent 88%);
+  mask-image: radial-gradient(closest-side, transparent 44%, #000 56%, #000 76%, transparent 88%);
+  animation: bh-spin 22s linear infinite;
+}
+
+.bh-disk-front {
+  inset: 8%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(var(--accent-deep-rgb), 0.85) 55deg,
+    rgba(var(--accent-bright-rgb), 0.8) 125deg,
+    rgba(var(--accent-rgb), 0.9) 205deg,
+    rgba(var(--accent-deep-rgb), 0.35) 285deg,
+    transparent 348deg
+  );
+}
+
+.bh-disk-back {
+  inset: 0;
+  opacity: 0.5;
+  filter: blur(24px) saturate(140%);
+  background: conic-gradient(
+    from 120deg,
+    transparent 0deg,
+    rgba(var(--accent-rgb), 0.55) 90deg,
+    rgba(var(--accent-bright-rgb), 0.35) 180deg,
+    rgba(var(--accent-deep-rgb), 0.5) 260deg,
+    transparent 360deg
+  );
+  animation: bh-spin 36s linear infinite reverse;
+}
+
+@keyframes bh-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Lensing ring, seen almost edge-on */
+.bh-lens {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--accent-bright-rgb), 0.55);
+  box-shadow:
+    0 0 24px rgba(var(--accent-bright-rgb), 0.45),
+    inset 0 0 22px rgba(var(--accent-rgb), 0.35);
+  transform: rotateX(74deg) rotate(-16deg);
+  animation: bh-glint 14s ease-in-out infinite;
+}
+
+@keyframes bh-glint {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.95; }
+}
+
+/* Dark core with a glowing rim */
+.bh-core {
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #000 62%, #010002 82%, #000 100%);
+  box-shadow:
+    0 0 0 1px rgba(var(--accent-bright-rgb), 0.35),
+    0 0 40px 6px rgba(var(--accent-rgb), 0.4),
+    0 0 110px 26px rgba(var(--accent-rgb), 0.18);
+}
+
+/* Sparks orbiting the hole */
+.bh-orbit {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  animation: bh-spin 26s linear infinite;
+}
+
+.bh-orbit-b {
+  inset: -2%;
+  animation-duration: 38s;
+  animation-direction: reverse;
+}
+
+.bh-spark {
+  position: absolute;
+  top: -3px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 12px 3px rgba(var(--accent-bright-rgb), 0.9);
+}
+
+.bh-spark-two {
+  top: auto;
+  bottom: -3px;
+  left: 32%;
+  opacity: 0.75;
+  transform: scale(0.75);
+}
+
+/* The hole sits further out on inner pages so the text stays clear */
+.library-body .blackhole {
+  top: 26%;
+  left: 88%;
+  opacity: 0.42;
+}
+
+.book-body .blackhole {
+  top: 30%;
+  left: 91%;
+  opacity: 0.34;
+}
+
+/* --- Extra decoration: floating stars + shooting stars --- */
+.deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.deco-star {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(135deg, #ffffff, var(--red-bright));
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 0 10px var(--glow));
+  opacity: 0.7;
+  animation: deco-twinkle 6s ease-in-out infinite alternate;
+}
+
+.deco-star-a {
+  top: 16%;
+  left: 6%;
+  width: 18px;
+  height: 18px;
+}
+
+.deco-star-b {
+  top: 64%;
+  left: 13%;
+  width: 11px;
+  height: 11px;
+  animation-delay: -2s;
+}
+
+.deco-star-c {
+  top: 9%;
+  right: 21%;
+  width: 12px;
+  height: 12px;
+  animation-delay: -4s;
+}
+
+.deco-star-d {
+  bottom: 13%;
+  right: 7%;
+  width: 20px;
+  height: 20px;
+  animation-delay: -1s;
+}
+
+@keyframes deco-twinkle {
+  from { opacity: 0.3; transform: scale(0.9) rotate(0deg); }
+  to   { opacity: 0.95; transform: scale(1.12) rotate(24deg); }
+}
+
+.deco-shoot {
+  position: absolute;
+  width: 190px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+  filter: drop-shadow(0 0 8px var(--glow));
+  opacity: 0;
+  transform: rotate(22deg);
+  animation: deco-shoot 11s linear infinite;
+}
+
+.deco-shoot-a {
+  top: 17%;
+  left: -14%;
+}
+
+.deco-shoot-b {
+  top: 61%;
+  left: -22%;
+  animation-delay: 5.5s;
+  animation-duration: 14s;
+}
+
+@keyframes deco-shoot {
+  0%   { opacity: 0; transform: translate3d(0, 0, 0) rotate(22deg); }
+  6%   { opacity: 1; }
+  22%  { opacity: 0; transform: translate3d(120vw, 46vw, 0) rotate(22deg); }
+  100% { opacity: 0; transform: translate3d(120vw, 46vw, 0) rotate(22deg); }
+}
+
+/* --- Small screens --- */
+@media (max-width: 700px) {
+  .theme-switch {
+    position: fixed;
+    right: 14px;
+    bottom: 16px;
+    left: auto;
+    z-index: 40;
+    margin: 0;
+    padding: 6px 9px;
+    background: rgba(10, 6, 9, 0.78);
+    box-shadow: 0 14px 30px -16px #000, inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .theme-dot {
+    width: 14px;
+    height: 14px;
+  }
+
+  .blackhole {
+    --bh-size: clamp(240px, 78vmin, 420px);
+    top: 30%;
+    left: 50%;
+    opacity: 0.45;
+  }
+
+  .library-body .blackhole,
+  .book-body .blackhole {
+    top: 18%;
+    left: 72%;
+    opacity: 0.26;
+  }
+
+  .deco-star-b,
+  .deco-star-d {
+    display: none;
+  }
+
+  .deco-shoot {
+    width: 130px;
+  }
+}
+
+/* --- Calm version: the hole still glows, nothing moves --- */
+@media (prefers-reduced-motion: reduce) {
+  .bh-drift,
+  .bh-halo,
+  .bh-disk,
+  .bh-lens,
+  .bh-orbit,
+  .deco-star,
+  .deco-shoot {
+    animation: none;
+  }
+
+  .deco-shoot {
+    opacity: 0;
+  }
+
+  .blackhole {
+    transition: none;
+  }
+
+  .theme-dot {
     transition: none;
   }
 }
