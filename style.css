@@ -10,6 +10,9 @@
   --red: #e11d48;
   --red-bright: #fb7185;
   --red-deep: #9f1239;
+  /* Tint of the settings panel glass, per colour theme */
+  --glass-rgb: 26, 18, 24;
+  --glass-rgb-deep: 9, 6, 10;
   --accent-rgb: 225, 29, 72;
   --accent-bright-rgb: 251, 113, 133;
   --accent-deep-rgb: 159, 18, 57;
@@ -1288,6 +1291,8 @@ nav a.is-current::after {
   --bg: #06040b;
   --bg-soft: #0a0614;
   --panel: #100a1a;
+  --glass-rgb: 24, 16, 36;
+  --glass-rgb-deep: 10, 6, 18;
   --ink: #f7f2ff;
   --muted: #ab9cbd;
   --red: #8b5cf6;
@@ -1302,6 +1307,8 @@ nav a.is-current::after {
   --bg: #040405;
   --bg-soft: #0b0b0e;
   --panel: #121216;
+  --glass-rgb: 26, 26, 30;
+  --glass-rgb-deep: 10, 10, 13;
   --ink: #ffffff;
   --muted: #a5a5b0;
   --red: #d4d4d8;
@@ -1317,6 +1324,8 @@ nav a.is-current::after {
   --bg: #0a0503;
   --bg-soft: #120806;
   --panel: #180b06;
+  --glass-rgb: 34, 17, 10;
+  --glass-rgb-deep: 13, 7, 4;
   --ink: #fff6ef;
   --muted: #c2a396;
   --red: #f97316;
@@ -1337,20 +1346,25 @@ nav a.is-current::after {
   height: var(--bh-size);
   transform: translate(-50%, -50%) translate3d(var(--bh-x, 0px), var(--bh-y, 0px), 0);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  opacity: 0.8;
+  opacity: 1;
   pointer-events: none;
+  perspective: 1100px;
+  perspective-origin: 50% 46%;
+  filter: drop-shadow(0 0 34px rgba(var(--accent-rgb), 0.32));
 }
 
 .bh-drift {
   position: absolute;
   inset: 0;
+  transform-style: preserve-3d;
   animation: bh-drift 44s ease-in-out infinite alternate;
 }
 
+/* A slow three-dimensional sway: the whole hole tips toward the viewer */
 @keyframes bh-drift {
-  0%   { transform: translate3d(-4%, 2%, 0) rotate(-3deg); }
-  50%  { transform: translate3d(3%, -5%, 0) rotate(2deg); }
-  100% { transform: translate3d(6%, 4%, 0) rotate(5deg); }
+  0%   { transform: translate3d(-3%, 1%, 0) rotateX(7deg) rotateY(-10deg) rotateZ(-2deg); }
+  50%  { transform: translate3d(2%, -4%, 0) rotateX(-5deg) rotateY(5deg) rotateZ(1deg); }
+  100% { transform: translate3d(5%, 3%, 0) rotateX(6deg) rotateY(12deg) rotateZ(4deg); }
 }
 
 /* Soft gravity glow */
@@ -1360,11 +1374,11 @@ nav a.is-current::after {
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    rgba(var(--accent-rgb), 0.5),
-    rgba(var(--accent-rgb), 0.14) 46%,
+    rgba(var(--accent-rgb), 0.62),
+    rgba(var(--accent-rgb), 0.2) 46%,
     transparent 74%
   );
-  filter: blur(22px);
+  filter: blur(18px);
   animation: bh-breathe 9s ease-in-out infinite;
 }
 
@@ -1377,14 +1391,18 @@ nav a.is-current::after {
 .bh-disk {
   position: absolute;
   border-radius: 50%;
-  filter: blur(11px) saturate(150%);
+  filter: blur(9px) saturate(165%);
+  mix-blend-mode: screen;
   -webkit-mask-image: radial-gradient(closest-side, transparent 44%, #000 56%, #000 76%, transparent 88%);
   mask-image: radial-gradient(closest-side, transparent 44%, #000 56%, #000 76%, transparent 88%);
   animation: bh-spin 22s linear infinite;
 }
 
+/* The disc is tipped away from the camera, so it reads as a plane in space */
 .bh-disk-front {
   inset: 8%;
+  transform: rotateX(58deg);
+  animation-name: bh-spin-tilt;
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
@@ -1399,20 +1417,30 @@ nav a.is-current::after {
 .bh-disk-back {
   inset: 0;
   opacity: 0.5;
-  filter: blur(24px) saturate(140%);
+  filter: blur(20px) saturate(140%);
+  transform: rotateX(58deg);
+  animation-name: bh-spin-tilt;
+  animation-duration: 36s;
+  animation-direction: reverse;
   background: conic-gradient(
     from 120deg,
     transparent 0deg,
-    rgba(var(--accent-rgb), 0.55) 90deg,
-    rgba(var(--accent-bright-rgb), 0.35) 180deg,
-    rgba(var(--accent-deep-rgb), 0.5) 260deg,
+    rgba(var(--accent-rgb), 0.6) 90deg,
+    rgba(var(--accent-bright-rgb), 0.42) 180deg,
+    rgba(var(--accent-deep-rgb), 0.55) 260deg,
     transparent 360deg
   );
-  animation: bh-spin 36s linear infinite reverse;
+  animation-delay: 0s;
 }
 
 @keyframes bh-spin {
   to { transform: rotate(360deg); }
+}
+
+/* Same spin, keeping the disc's tilt so the plane holds in 3D */
+@keyframes bh-spin-tilt {
+  from { transform: rotateX(58deg) rotate(0deg); }
+  to   { transform: rotateX(58deg) rotate(360deg); }
 }
 
 /* Lensing ring, seen almost edge-on */
@@ -1424,7 +1452,7 @@ nav a.is-current::after {
   box-shadow:
     0 0 24px rgba(var(--accent-bright-rgb), 0.45),
     inset 0 0 22px rgba(var(--accent-rgb), 0.35);
-  transform: rotateX(74deg) rotate(-16deg);
+  transform: rotateX(74deg) rotate(-16deg) translateZ(46px);
   animation: bh-glint 14s ease-in-out infinite;
 }
 
@@ -1433,16 +1461,19 @@ nav a.is-current::after {
   50%      { opacity: 0.95; }
 }
 
-/* Dark core with a glowing rim */
+/* Dark core with a glowing rim, lit slightly off-centre like a sphere */
 .bh-core {
   position: absolute;
   inset: 30%;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, #000 62%, #010002 82%, #000 100%);
+  transform: translateZ(74px);
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.12), transparent 44%),
+    radial-gradient(circle at 50% 50%, #000 58%, #010003 80%, #000 100%);
   box-shadow:
-    0 0 0 1px rgba(var(--accent-bright-rgb), 0.35),
-    0 0 40px 6px rgba(var(--accent-rgb), 0.4),
-    0 0 110px 26px rgba(var(--accent-rgb), 0.18);
+    0 0 0 1px rgba(var(--accent-bright-rgb), 0.45),
+    0 0 54px 8px rgba(var(--accent-rgb), 0.5),
+    0 0 140px 34px rgba(var(--accent-rgb), 0.22);
 }
 
 /* Sparks orbiting the hole */
@@ -1450,7 +1481,8 @@ nav a.is-current::after {
   position: absolute;
   inset: 8%;
   border-radius: 50%;
-  animation: bh-spin 26s linear infinite;
+  transform: rotateX(58deg);
+  animation: bh-spin-tilt 26s linear infinite;
 }
 
 .bh-orbit-b {
@@ -1482,13 +1514,13 @@ nav a.is-current::after {
 .library-body .blackhole {
   top: 26%;
   left: 88%;
-  opacity: 0.42;
+  opacity: 0.6;
 }
 
 .book-body .blackhole {
   top: 30%;
   left: 91%;
-  opacity: 0.34;
+  opacity: 0.5;
 }
 
 /* --- Extra decoration: floating stars + shooting stars --- */
@@ -1584,14 +1616,14 @@ nav a.is-current::after {
     --bh-size: clamp(240px, 78vmin, 420px);
     top: 30%;
     left: 50%;
-    opacity: 0.45;
+    opacity: 0.62;
   }
 
   .library-body .blackhole,
   .book-body .blackhole {
     top: 18%;
     left: 72%;
-    opacity: 0.26;
+    opacity: 0.4;
   }
 
   .deco-star-b,
@@ -1639,6 +1671,8 @@ nav a.is-current::after {
   --bg: #020906;
   --bg-soft: #04130c;
   --panel: #07170f;
+  --glass-rgb: 8, 30, 20;
+  --glass-rgb-deep: 3, 14, 9;
   --ink: #f0fff7;
   --muted: #8fb6a1;
   --red: #22c55e;
@@ -1654,6 +1688,8 @@ nav a.is-current::after {
   --bg: #02040d;
   --bg-soft: #050b1c;
   --panel: #070f24;
+  --glass-rgb: 9, 19, 42;
+  --glass-rgb-deep: 3, 7, 18;
   --ink: #eef4ff;
   --muted: #8f9fc4;
   --red: #2563eb;
@@ -1669,6 +1705,8 @@ nav a.is-current::after {
   --bg: #050310;
   --bg-soft: #0a0618;
   --panel: #0e0920;
+  --glass-rgb: 22, 14, 44;
+  --glass-rgb-deep: 9, 6, 22;
   --ink: #f4f0ff;
   --muted: #a99ac4;
   --red: #8b5cf6;
@@ -1868,7 +1906,7 @@ body.settings-open .settings-backdrop {
   border-radius: 20px;
   background:
     radial-gradient(ellipse 90% 60% at 100% 0%, rgba(var(--accent-rgb), 0.2), transparent 70%),
-    linear-gradient(165deg, rgba(26, 18, 24, 0.94), rgba(9, 6, 10, 0.96));
+    linear-gradient(165deg, rgba(var(--glass-rgb), 0.94), rgba(var(--glass-rgb-deep), 0.96));
   -webkit-backdrop-filter: blur(26px) saturate(170%);
   backdrop-filter: blur(26px) saturate(170%);
   box-shadow: 0 44px 80px -40px #000, inset 0 1px 0 rgba(255, 255, 255, 0.16);
@@ -2058,22 +2096,23 @@ body.settings-open .settings-backdrop {
   position: absolute;
   inset: 22%;
   border-radius: 50%;
+  transform: translateZ(62px);
   background: radial-gradient(
     closest-side,
-    transparent 62%,
-    rgba(var(--accent-bright-rgb), 0.95) 76%,
-    rgba(var(--accent-rgb), 0.62) 84%,
+    transparent 58%,
+    rgba(var(--accent-bright-rgb), 1) 74%,
+    rgba(var(--accent-rgb), 0.72) 84%,
     transparent 96%
   );
   box-shadow:
-    0 0 30px 4px rgba(var(--accent-rgb), 0.45),
-    inset 0 0 26px 2px rgba(var(--accent-bright-rgb), 0.28);
+    0 0 42px 6px rgba(var(--accent-rgb), 0.55),
+    inset 0 0 30px 3px rgba(var(--accent-bright-rgb), 0.34);
   animation: bh-horizon 6.5s ease-in-out infinite;
 }
 
 @keyframes bh-horizon {
-  0%, 100% { opacity: 0.55; transform: scale(0.99) rotate(0deg); }
-  50%      { opacity: 1; transform: scale(1.016) rotate(2deg); }
+  0%, 100% { opacity: 0.6; transform: translateZ(62px) scale(0.99) rotate(0deg); }
+  50%      { opacity: 1; transform: translateZ(62px) scale(1.02) rotate(2deg); }
 }
 
 /* --- Constellations --- */
@@ -2227,6 +2266,281 @@ body.settings-open .settings-backdrop {
   .settings-panel,
   .settings-backdrop,
   .theme-option {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   FOLDERS — the library filed into four long glass drawers
+   One pane per folder, so the books keep their own space.
+   ============================================================ */
+
+/* The extra entry point under "Enter the Library" */
+.hero-folder-link {
+  margin-top: 16px;
+}
+
+.folders-page {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 68px 8% 96px;
+}
+
+.folders-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/* One long pane per folder: liquid glass, not a tall card */
+.folder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 84px;
+  padding: 16px 22px 16px 18px;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 18px;
+  background:
+    linear-gradient(100deg, rgba(var(--accent-rgb), 0.18), rgba(255, 255, 255, 0.05) 46%, rgba(255, 255, 255, 0.015)),
+    rgba(var(--glass-rgb), 0.5);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  backdrop-filter: blur(16px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 20px 40px -32px #000;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.folders-list.is-loaded .folder {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Liquid highlight drifting along the pane */
+.folder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.14) 46%,
+    rgba(var(--accent-bright-rgb), 0.3) 53%,
+    transparent 68%
+  );
+  background-size: 280% 100%;
+  background-position: 175% 0;
+  animation: folder-sheen 12s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.folder:nth-child(2)::before {
+  animation-delay: -3s;
+}
+
+.folder:nth-child(3)::before {
+  animation-delay: -6s;
+}
+
+.folder:nth-child(4)::before {
+  animation-delay: -9s;
+}
+
+@keyframes folder-sheen {
+  0%, 100% { background-position: 175% 0; }
+  50%      { background-position: -75% 0; }
+}
+
+.folder-index {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(var(--accent-bright-rgb), 0.34);
+  border-radius: 13px;
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--red-bright);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.folder-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.folder-name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.folder-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folder-count {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 5px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.folder-tail {
+  position: relative;
+  flex: 0 1 210px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folder-arrow {
+  position: relative;
+  flex: 0 0 auto;
+  color: var(--red-bright);
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.28s ease;
+}
+
+.folders-list.is-loaded .folder:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--accent-bright-rgb), 0.45);
+  box-shadow: 0 0 0 1px rgba(var(--accent-bright-rgb), 0.18),
+    0 24px 44px -30px rgba(var(--accent-rgb), 0.9);
+}
+
+.folder:hover .folder-arrow {
+  transform: translateX(4px);
+}
+
+.folder:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: 3px;
+}
+
+/* Shimmer placeholders while the folders are built */
+.folder-skeleton {
+  position: relative;
+  height: 84px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+
+.folder-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.5s linear infinite;
+}
+
+.folders-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+@media (max-width: 860px) {
+  .folder-tail {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .folders-page {
+    padding: 52px 5% 80px;
+  }
+
+  .folder {
+    gap: 12px;
+    min-height: 74px;
+    padding: 14px 15px;
+    border-radius: 16px;
+  }
+
+  .folder-index {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    font-size: 11px;
+  }
+
+  .folder-name {
+    font-size: 15.5px;
+  }
+
+  .folder-count {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  header {
+    padding: 14px 5%;
+  }
+
+  nav a {
+    margin-left: 0;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .logo {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+
+  .folder-meta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder::before,
+  .folder-skeleton::after {
+    animation: none;
+  }
+
+  .folder {
     transition: none;
   }
 }

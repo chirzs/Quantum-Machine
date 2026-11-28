@@ -163,9 +163,40 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && panel.classList.contains("is-open")) {
+      if (!panel.classList.contains("is-open")) return;
+
+      if (event.key === "Escape") {
         setOpen(false);
         if (settings.toggle) settings.toggle.focus();
+        return;
+      }
+
+      // Keep Tab inside the open panel: it wraps from the last control
+      // back to the first, and backwards from the first to the last.
+      if (event.key !== "Tab") return;
+
+      var focusable = panel.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+
+      if (!focusable.length) {
+        event.preventDefault();
+        return;
+      }
+
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      var active = document.activeElement;
+
+      if (!panel.contains(active)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
       }
     });
 
