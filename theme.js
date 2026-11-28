@@ -1,23 +1,27 @@
-// QUANTUM MACHINE — colour themes + a moving black hole
+// QUANTUM MACHINE — settings, colour themes, black hole and constellations
 //
-// Four palettes: red (default), purple, white and orange. The choice is saved
-// and applied before the first paint by a tiny inline script in each <head>.
-// The black hole and the extra star decorations take their colour from the same
-// CSS variables, so they follow whichever theme is picked.
+// A gear button beside the navigation opens the settings panel, which holds
+// every palette: red (default), purple, white, orange, green, dark blue and
+// "red + blue" (red and blue blending into purple at the centre).
+// The choice is saved and applied before the first paint by a tiny inline
+// script in each <head>. The black hole, its event horizon, the nav glass and
+// the constellations all take their colour from the same CSS variables.
 
 (function () {
   var STORAGE_KEY = "qm-theme";
 
   var THEMES = [
-    { id: "red", label: "Red" },
+    { id: "red", label: "Crimson" },
     { id: "purple", label: "Purple" },
     { id: "white", label: "White" },
-    { id: "orange", label: "Orange" }
+    { id: "orange", label: "Orange" },
+    { id: "green", label: "Green" },
+    { id: "navy", label: "Dark blue" },
+    { id: "merge", label: "Red + Blue" }
   ];
 
   var root = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var smallScreen = window.matchMedia("(max-width: 700px)");
 
   function isValid(id) {
     return THEMES.some(function (theme) {
@@ -41,11 +45,10 @@
 
     Array.prototype.forEach.call(
       document.querySelectorAll("[data-theme-set]"),
-      function (dot) {
-        dot.setAttribute(
-          "aria-pressed",
-          String(dot.getAttribute("data-theme-set") === theme)
-        );
+      function (option) {
+        var active = option.getAttribute("data-theme-set") === theme;
+        option.setAttribute("aria-pressed", String(active));
+        option.classList.toggle("is-active", active);
       }
     );
 
@@ -58,55 +61,144 @@
     }
   }
 
-  // --- Swatches in the header ---
-  function buildSwitcher() {
+  // --- Gear button + settings panel ---
+  var GEAR_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<circle cx="12" cy="12" r="3.2"/>' +
+    '<path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 ' +
+    '1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 ' +
+    '2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 ' +
+    '0 4.6 8.86a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.5h.08A1.7 1.7 ' +
+    '0 0 0 10.1 3V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 ' +
+    '2.83l-.06.06A1.7 1.7 0 0 0 19.5 9v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 ' +
+    '15Z"/></svg>';
+
+  var settings = { toggle: null, panel: null, backdrop: null, lastFocus: null };
+
+  function buildSettings() {
     var nav = document.querySelector("header nav");
-    if (!nav) return null;
+    if (!nav) return;
 
-    var group = document.createElement("div");
-    group.className = "theme-switch";
-    group.setAttribute("role", "group");
-    group.setAttribute("aria-label", "Colour theme");
+    // The gear sits right beside the navigation links.
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "settings-toggle";
+    toggle.id = "settings-toggle";
+    toggle.setAttribute("aria-label", "Open settings");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", "qm-settings");
+    toggle.title = "Settings";
+    toggle.innerHTML = GEAR_ICON;
+    nav.appendChild(toggle);
 
-    THEMES.forEach(function (theme) {
-      var button = document.createElement("button");
-      button.type = "button";
-      button.className = "theme-dot";
-      button.setAttribute("data-theme-set", theme.id);
-      button.setAttribute("aria-label", theme.label + " theme");
-      button.title = theme.label + " theme";
-      button.setAttribute("aria-pressed", "false");
-      group.appendChild(button);
+    // The panel and its backdrop live in <body>: the glass header's
+    // backdrop-filter would otherwise trap position: fixed inside it.
+    var backdrop = document.createElement("div");
+    backdrop.className = "settings-backdrop";
+    backdrop.setAttribute("aria-hidden", "true");
+
+    var panel = document.createElement("section");
+    panel.className = "settings-panel";
+    panel.id = "qm-settings";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-labelledby", "qm-settings-title");
+    panel.setAttribute("aria-hidden", "true");
+
+    var options = THEMES.map(function (theme) {
+      return (
+        '<button type="button" class="theme-option" data-theme-set="' +
+        theme.id +
+        '" aria-pressed="false">' +
+        '<span class="theme-swatch swatch-' +
+        theme.id +
+        '" aria-hidden="true"></span>' +
+        "<span>" +
+        theme.label +
+        "</span></button>"
+      );
+    }).join("");
+
+    panel.innerHTML =
+      '<div class="settings-head">' +
+      '<h2 id="qm-settings-title">Settings</h2>' +
+      '<button type="button" class="settings-close" aria-label="Close settings">' +
+      '<span aria-hidden="true">×</span></button>' +
+      "</div>" +
+      '<p class="settings-note">Colour of the site, the black hole and the constellations. Saved on this device.</p>' +
+      '<p class="settings-label" id="qm-settings-theme">Accent colour</p>' +
+      '<div class="theme-grid" role="group" aria-labelledby="qm-settings-theme">' +
+      options +
+      "</div>" +
+      '<p class="settings-hint">Red + Blue blends the two accents and settles into purple at the centre.</p>' +
+      '<div class="settings-foot"><span class="settings-dot" aria-hidden="true"></span>Quantum Machine</div>';
+
+    document.body.appendChild(backdrop);
+    document.body.appendChild(panel);
+
+    settings.toggle = toggle;
+    settings.panel = panel;
+    settings.backdrop = backdrop;
+
+    toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") === "true";
+      setOpen(!open);
     });
 
-    group.addEventListener("click", function (event) {
+    panel.addEventListener("click", function (event) {
       if (!(event.target instanceof Element)) return;
-      var dot = event.target.closest("[data-theme-set]");
-      if (!dot) return;
-      apply(dot.getAttribute("data-theme-set"), true);
+
+      var option = event.target.closest("[data-theme-set]");
+      if (option) {
+        apply(option.getAttribute("data-theme-set"), true);
+        return;
+      }
+
+      if (event.target.closest(".settings-close")) setOpen(false);
     });
 
-    // On phones the swatches float above the page instead of crowding the
-    // header. They live in <body> there because the glass header's filter
-    // would otherwise become the containing block for position: fixed.
-    placeSwitcher(group);
-
-    smallScreen.addEventListener("change", function () {
-      placeSwitcher(group);
+    backdrop.addEventListener("click", function () {
+      setOpen(false);
     });
 
-    return group;
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && panel.classList.contains("is-open")) {
+        setOpen(false);
+        if (settings.toggle) settings.toggle.focus();
+      }
+    });
+
+    setOpen(false);
   }
 
-  function placeSwitcher(group) {
-    var host = smallScreen.matches
-      ? document.body
-      : document.querySelector("header nav") || document.body;
+  function setOpen(open) {
+    var panel = settings.panel;
+    var toggle = settings.toggle;
+    if (!panel || !toggle) return;
 
-    if (group.parentNode !== host) host.appendChild(group);
+    panel.classList.toggle("is-open", open);
+    document.body.classList.toggle("settings-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close settings" : "Open settings");
+    panel.setAttribute("aria-hidden", String(!open));
+    if ("inert" in panel) panel.inert = !open;
+
+    if (open) {
+      settings.lastFocus = document.activeElement;
+      var close = panel.querySelector(".settings-close");
+      // Wait a beat: the browser restores focus to the button that was
+      // clicked right after this handler finishes.
+      window.setTimeout(function () {
+        if (close && panel.classList.contains("is-open")) close.focus();
+      }, 60);
+    } else if (settings.lastFocus && settings.lastFocus.focus) {
+      settings.lastFocus.focus();
+      settings.lastFocus = null;
+    }
   }
 
-  // --- The black hole: disc, lensing ring, dark core and orbiting sparks ---
+  // --- The black hole: halo, discs, lensing, event horizon, core, sparks ---
   function buildBlackHole() {
     var host = document.querySelector(".parallax") || document.body;
 
@@ -120,6 +212,7 @@
       '<div class="bh-disk bh-disk-front"></div>' +
       '<div class="bh-lens"></div>' +
       '<div class="bh-core"></div>' +
+      '<div class="bh-horizon"></div>' +
       '<div class="bh-orbit bh-orbit-a"><span class="bh-spark"></span></div>' +
       '<div class="bh-orbit bh-orbit-b">' +
       '<span class="bh-spark"></span>' +
@@ -129,6 +222,74 @@
 
     host.appendChild(hole);
     return hole;
+  }
+
+  // --- Constellations drawn as tiny star maps ---
+  var CONSTELLATIONS = [
+    {
+      cls: "c-a",
+      stars: [[18, 58], [56, 34], [96, 50], [112, 88], [152, 100], [184, 74]],
+      links: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]]
+    },
+    {
+      cls: "c-b",
+      stars: [[26, 54], [66, 28], [104, 60], [142, 30], [176, 58]],
+      links: [[0, 1], [1, 2], [2, 3], [3, 4]]
+    },
+    {
+      cls: "c-c",
+      stars: [[40, 18], [40, 122], [152, 28], [152, 112], [70, 72], [122, 66]],
+      links: [[0, 4], [1, 4], [0, 2], [1, 3], [4, 5], [2, 5], [3, 5]]
+    },
+    {
+      cls: "c-d",
+      stars: [[30, 112], [70, 80], [110, 96], [150, 54], [186, 70]],
+      links: [[0, 1], [1, 2], [2, 3], [3, 4]]
+    }
+  ];
+
+  function buildConstellations() {
+    var host = document.querySelector(".parallax") || document.body;
+
+    var wrap = document.createElement("div");
+    wrap.className = "constellations";
+    wrap.setAttribute("aria-hidden", "true");
+
+    CONSTELLATIONS.forEach(function (map) {
+      var el = document.createElement("div");
+      el.className = "constellation " + map.cls;
+
+      var lines = map.links
+        .map(function (pair) {
+          var a = map.stars[pair[0]];
+          var b = map.stars[pair[1]];
+          return (
+            '<line class="c-line" x1="' + a[0] + '" y1="' + a[1] +
+            '" x2="' + b[0] + '" y2="' + b[1] + '"/>'
+          );
+        })
+        .join("");
+
+      var dots = map.stars
+        .map(function (star, index) {
+          return (
+            '<circle class="c-star' + (index % 3 === 0 ? " c-star--accent" : "") +
+            '" cx="' + star[0] + '" cy="' + star[1] +
+            '" r="' + (index % 3 === 0 ? 2 : 1.5) + '"/>'
+          );
+        })
+        .join("");
+
+      el.innerHTML =
+        '<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet">' +
+        lines +
+        dots +
+        "</svg>";
+
+      wrap.appendChild(el);
+    });
+
+    host.appendChild(wrap);
   }
 
   // --- Extra decoration: floating stars and two shooting stars ---
@@ -166,7 +327,7 @@
     window.addEventListener(
       "pointermove",
       function (event) {
-        var reach = smallScreen.matches ? 0.012 : 0.028;
+        var reach = window.innerWidth < 700 ? 0.012 : 0.028;
 
         x = (event.clientX - window.innerWidth / 2) * reach;
         y = (event.clientY - window.innerHeight / 2) * reach;
@@ -179,10 +340,11 @@
     );
   }
 
-  buildSwitcher();
+  buildSettings();
   apply(stored(), false);
 
   var hole = buildBlackHole();
+  buildConstellations();
   buildDecoration();
   followPointer(hole);
 })();
