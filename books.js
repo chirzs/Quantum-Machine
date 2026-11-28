@@ -56,7 +56,11 @@ This is placeholder text — swap it for the real opening chapter.`
 
 Page one was already correct.
 
-This is placeholder text — swap it for the real opening chapter.`
+Dr. Anika Wardani discovered it during a routine diagnostic sweep. The basement was cold and smelled of ozone, a graveyard of obsolete hardware kept for archival purposes. The ninth terminal—an ancient CRT monitor with a yellowed keyboard—sat in the corner, its screen scrolling green text at a steady, unhurried pace. She read the first page twice, then called her supervisor. The page described a vacuum chamber with a specific arrangement of mirrors and a superconducting coil cooled to 4.2 Kelvin. It was a blueprint for a quantum interferometer, but with a configuration no one on the team had ever proposed. Anika built a small prototype that night. It worked on the first try.
+
+By Thursday, the terminal had written forty pages. The manual described a machine that could hold a single quantum state stable for nearly an hour—something that should have been impossible. The team gathered around the screen each morning, reading the new pages like scripture. They tried to interrupt the typing, unplug the keyboard, even cut the power. The terminal kept writing. When they reconnected it, the text continued exactly where it had stopped, as if the interruption had never happened. "It's not typing," whispered the lab assistant. "It's remembering."
+
+On Friday, the terminal wrote its final page. It described a small device, no larger than a suitcase, that could open a window into a parallel branch of reality—not to travel, but to observe. The last line read: Build it. Then turn it off. You will understand. The team worked through the weekend. When the machine was finished, Anika switched it on. For one hour, she saw a version of the basement where the ninth terminal had never been built. In that world, the other eight terminals were still blank, and the lab was quiet, and no one had ever learned to wait. She switched it off. The screen went dark. The terminal never typed again.`
   },
   {
     slug: "night-signals",
