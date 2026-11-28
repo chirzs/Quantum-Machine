@@ -12,6 +12,13 @@
 
 <body class="book-body">
 
+  <!-- Parallax backdrop: three layers drifting at different speeds -->
+  <div class="parallax" aria-hidden="true">
+    <div class="pl pl-far" data-parallax="0.06"></div>
+    <div class="pl pl-mid" data-parallax="0.12"></div>
+    <div class="pl pl-near" data-parallax="0.22"></div>
+  </div>
+
   <header>
     <a class="logo" href="index.html">QUANTUM<span>.</span></a>
 
@@ -30,7 +37,16 @@
     <h1 class="book-heading" id="book-title">Opening the book…</h1>
     <p class="book-meta" id="book-author"></p>
 
-    <div class="book-text" id="book-text"></div>
+    <div class="book-text" id="book-text">
+      <!-- Shimmer placeholders while the book loads -->
+      <div class="skeleton-lines" aria-hidden="true">
+        <span class="sk-line"></span>
+        <span class="sk-line"></span>
+        <span class="sk-line"></span>
+        <span class="sk-line"></span>
+        <span class="sk-line"></span>
+      </div>
+    </div>
 
     <nav class="book-nav" id="book-nav" aria-label="Library navigation" hidden>
       <a class="book-nav-link" id="prev-book" href="index.html#library" rel="prev">
@@ -56,5 +72,6 @@
 
   <script src="books.js"></script>
   <script src="book.js"></script>
+  <script src="fx.js"></script>
 </body>
 </html>

@@ -41,6 +41,28 @@ function renderNav(index) {
   bookNav.hidden = false;
 }
 
+// Swap the shimmer placeholders for real paragraphs.
+function renderText(content) {
+  const fragment = document.createDocumentFragment();
+
+  content.split(/\n{2,}/).forEach((paragraph) => {
+    const p = document.createElement("p");
+    p.textContent = paragraph.trim();
+    fragment.append(p);
+  });
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  setTimeout(
+    () => {
+      textEl.textContent = "";
+      textEl.append(fragment);
+      textEl.classList.add("is-loaded");
+    },
+    reduceMotion ? 0 : 260
+  );
+}
+
 const slug = new URLSearchParams(window.location.search).get("b");
 const books = window.BOOKS || [];
 const book = books.find((item) => item.slug === slug);
@@ -51,13 +73,7 @@ if (book) {
   titleEl.textContent = book.title;
   authorEl.textContent = "by " + book.author;
 
-  // Blank lines separate paragraphs, so keep the line breaks intact.
-  book.text.split(/\n{2,}/).forEach((paragraph) => {
-    const p = document.createElement("p");
-    p.textContent = paragraph.trim();
-    textEl.append(p);
-  });
-
+  renderText(book.text);
   renderNav(books.indexOf(book));
 } else {
   document.title = "Book not found — Quantum Machine";
@@ -65,8 +81,7 @@ if (book) {
   titleEl.textContent = "Book not found";
   authorEl.textContent = "";
 
-  const p = document.createElement("p");
-  p.textContent =
-    "We could not find that book on the shelf. Head back to the library and pick another one.";
-  textEl.append(p);
+  renderText(
+    "We could not find that book on the shelf. Head back to the library and pick another one."
+  );
 }

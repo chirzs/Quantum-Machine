@@ -12,6 +12,13 @@
 
 <body>
 
+  <!-- Parallax backdrop: three layers drifting at different speeds -->
+  <div class="parallax" aria-hidden="true">
+    <div class="pl pl-far" data-parallax="0.06"></div>
+    <div class="pl pl-mid" data-parallax="0.12"></div>
+    <div class="pl pl-near" data-parallax="0.22"></div>
+  </div>
+
   <header>
     <a class="logo" href="index.html">QUANTUM<span>.</span></a>
 
@@ -23,25 +30,47 @@
   </header>
 
   <main class="hero" id="home">
-    <h1>Welcome to <span>Quantum.</span></h1>
+    <div class="hero-inner" data-depth>
+      <p class="hero-kicker">Quantum Machine</p>
 
-    <p>
-      Explore a new digital experience.
-      Built with creativity and technology.
-    </p>
+      <h1>Welcome to <span>Quantum.</span></h1>
 
-    <a href="#library" class="btn">Explore More</a>
+      <p>
+        Explore a new digital experience.
+        Built with creativity and technology.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#library" class="btn">Enter the Library</a>
+        <a href="#about" class="btn btn-ghost">About the project</a>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#library" tabindex="-1" aria-hidden="true">
+      <span></span>
+      Scroll
+    </a>
   </main>
 
   <section class="library" id="library">
-    <div class="library-head">
+    <div class="library-head" data-reveal>
       <h2>The <span>Library</span></h2>
       <p>Pick a book from the shelf. Each one opens on its own page.</p>
     </div>
 
-    <div class="shelf" id="shelf"></div>
+    <div class="shelf" id="shelf" data-reveal>
+      <!-- Shimmer placeholders: replaced with the real cards once the shelf loads -->
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+    </div>
 
-    <p class="shelf-note">
+    <p class="shelf-note" data-reveal>
       <span id="book-count">0</span> books on the shelf.
     </p>
   </section>
@@ -53,5 +82,6 @@
 
   <script src="books.js"></script>
   <script src="script.js"></script>
+  <script src="fx.js"></script>
 </body>
 </html>

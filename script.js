@@ -13,43 +13,45 @@ if (year) {
 const shelf = document.querySelector("#shelf");
 const books = window.BOOKS || [];
 
-if (shelf) {
-  books.forEach((book) => {
-    const card = document.createElement("a");
-    card.className = "book";
-    card.href = "book.html?b=" + encodeURIComponent(book.slug);
+function buildCard(book) {
+  const card = document.createElement("a");
+  card.className = "book";
+  card.href = "book.html?b=" + encodeURIComponent(book.slug);
 
-    const spine = document.createElement("span");
-    spine.className = "book-spine";
+  const spine = document.createElement("span");
+  spine.className = "book-spine";
 
-    const title = document.createElement("span");
-    title.className = "book-title";
-    title.textContent = book.title;
+  const title = document.createElement("span");
+  title.className = "book-title";
+  title.textContent = book.title;
 
-    const author = document.createElement("span");
-    author.className = "book-author";
-    author.textContent = book.author;
+  const author = document.createElement("span");
+  author.className = "book-author";
+  author.textContent = book.author;
 
-    card.append(spine, title, author);
-    shelf.append(card);
-  });
+  card.append(spine, title, author);
 
-  const count = document.querySelector("#book-count");
-  if (count) count.textContent = books.length;
+  return card;
 }
 
-// Simple entrance animation
-document.addEventListener("DOMContentLoaded", () => {
-  const hero = document.querySelector(".hero");
+if (shelf) {
+  const cards = books.map(buildCard);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (hero) {
-    hero.style.opacity = "0";
-    hero.style.transform = "translateY(20px)";
+  // Let the shimmer placeholders show briefly, then swap in the shelf.
+  setTimeout(() => {
+    shelf.textContent = "";
 
-    setTimeout(() => {
-      hero.style.transition = "0.8s ease";
-      hero.style.opacity = "1";
-      hero.style.transform = "translateY(0)";
-    }, 100);
-  }
-});
+    cards.forEach((card, index) => {
+      card.style.animationDelay = reduceMotion ? "0ms" : Math.min(index * 45, 450) + "ms";
+      shelf.append(card);
+    });
+
+    shelf.classList.add("is-loaded");
+
+    const count = document.querySelector("#book-count");
+    if (count) count.textContent = String(books.length);
+  }, reduceMotion ? 0 : 420);
+}
+
+// Years in the footer are set above; entrance motion lives in fx.js.
