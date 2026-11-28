@@ -1,8 +1,8 @@
 // QUANTUM MACHINE — FOLDER PAGE
 //
-// The sixteen books filed four to a drawer. Every folder is a single long
-// pane; opening it lists its four files, each one a long pane of its own
-// that opens the book directly.
+// Four drawers, one long glass pane each. Opening a folder does not send
+// anyone to the library: it unfolds in place into a page that reads exactly
+// like the first book, filled with placeholder text for now.
 
 console.log("Quantum Machine folder page ready.");
 
@@ -20,39 +20,49 @@ const FOLDERS = [
   { name: "Far Horizon", note: "The last drawers on the shelf" }
 ];
 
-const PER_FOLDER = 4;
+const PLACEHOLDER = [
+  "This is placeholder text for the opening entry of the folder. The real chapter will be dropped in here once the manuscript is ready, so for now the page is only holding its place.",
+  "Nothing here is final: the paragraphs are shaping the page so the measure, the spacing and the rhythm can be judged before the words arrive.",
+  "Open a folder to read it in place, close it to put it back on the shelf. Every folder opens exactly the way the first book does."
+];
 
 const list = document.querySelector("#folders-list");
 const books = window.BOOKS || [];
+const PER_FOLDER = 4;
 
-// Books 1-8 sit on library.html, 9-16 on library-2.html.
-function shelfUrl(startIndex) {
-  return (startIndex < 8 ? "library.html" : "library-2.html") + "#library";
-}
+function buildRead(folder, index) {
+  const panel = document.createElement("div");
+  panel.className = "folder-read";
+  panel.id = "folder-read-" + (index + 1);
+  panel.hidden = true;
 
-function buildFile(book) {
-  const item = document.createElement("li");
+  const kicker = document.createElement("p");
+  kicker.className = "book-kicker";
+  kicker.textContent = "Quantum Library · Folder " + (index + 1);
 
-  const link = document.createElement("a");
-  link.className = "folder-file";
-  link.href = "book.html?b=" + encodeURIComponent(book.slug);
+  const heading = document.createElement("h3");
+  heading.className = "book-heading";
+  heading.textContent = folder.name;
 
-  const title = document.createElement("span");
-  title.className = "folder-file-title";
-  title.textContent = book.title;
+  const meta = document.createElement("p");
+  meta.className = "book-meta";
+  meta.textContent = "Placeholder · " + folder.note;
 
-  const author = document.createElement("span");
-  author.className = "folder-file-author";
-  author.textContent = book.author;
+  const text = document.createElement("div");
+  text.className = "book-text";
+  PLACEHOLDER.forEach((paragraph) => {
+    const p = document.createElement("p");
+    p.textContent = paragraph;
+    text.append(p);
+  });
 
-  const go = document.createElement("span");
-  go.className = "folder-file-go";
-  go.textContent = "Read →";
+  const note = document.createElement("p");
+  note.className = "folder-read-note";
+  note.textContent = "Placeholder text — no real chapter has been filed here yet.";
 
-  link.append(title, author, go);
-  item.append(link);
+  panel.append(kicker, heading, meta, text, note);
 
-  return item;
+  return panel;
 }
 
 function buildFolder(folder, index) {
@@ -91,11 +101,11 @@ function buildFolder(folder, index) {
   const first = group[0];
   const tail = document.createElement("span");
   tail.className = "folder-tail";
-  tail.textContent = first ? "Starts with " + first.title : "Empty";
+  tail.textContent = first ? "Starts with " + first.title : "Placeholder";
 
   const hint = document.createElement("span");
   hint.className = "folder-hint";
-  hint.textContent = "Files";
+  hint.textContent = "Open";
 
   const arrow = document.createElement("span");
   arrow.className = "folder-arrow";
@@ -104,36 +114,22 @@ function buildFolder(folder, index) {
 
   toggle.append(number, body, count, tail, hint, arrow);
 
-  const files = document.createElement("ul");
-  files.className = "folder-files";
-  files.id = "folder-files-" + (index + 1);
-  files.hidden = true;
+  const read = buildRead(folder, index);
 
-  group.forEach((book) => files.append(buildFile(book)));
-
-  const more = document.createElement("li");
-  const moreLink = document.createElement("a");
-  moreLink.className = "folder-file";
-  moreLink.href = shelfUrl(start);
-  moreLink.innerHTML =
-    '<span class="folder-file-title">Browse the whole shelf</span>' +
-    '<span class="folder-file-go">Open →</span>';
-  more.append(moreLink);
-  files.append(more);
-
-  toggle.setAttribute("aria-controls", files.id);
+  toggle.setAttribute("aria-controls", read.id);
   toggle.setAttribute(
     "aria-label",
-    folder.name + ": " + group.length + " files"
+    folder.name + ": opens a placeholder preview"
   );
 
   toggle.addEventListener("click", () => {
     const open = toggle.getAttribute("aria-expanded") === "true";
     toggle.setAttribute("aria-expanded", String(!open));
-    files.hidden = open;
+    read.hidden = open;
+    hint.textContent = open ? "Open" : "Close";
   });
 
-  wrap.append(toggle, files);
+  wrap.append(toggle, read);
 
   return wrap;
 }
