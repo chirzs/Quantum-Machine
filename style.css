@@ -2343,14 +2343,6 @@ body.settings-open .settings-backdrop {
   animation: shimmer 1.5s linear infinite;
 }
 
-.folders-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: center;
-  margin-top: 36px;
-}
-
 @media (max-width: 860px) {
   .folder-tail {
     display: none;
