@@ -22,6 +22,20 @@ function bookUrl(item) {
   return "book.html?b=" + encodeURIComponent(item.slug);
 }
 
+// Books 1-8 live on library.html, books 9-16 on library-2.html.
+function shelfUrl(index) {
+  return (index < 8 ? "library.html" : "library-2.html") + "#library";
+}
+
+// Send the "back" links to the shelf page the current book sits on.
+function renderBackLinks(index) {
+  var href = shelfUrl(index < 0 ? 0 : index);
+
+  document.querySelectorAll("[data-library-back]").forEach(function (link) {
+    link.href = href;
+  });
+}
+
 // Point the prev/next links at the neighbours, wrapping around the shelf.
 function renderNav(index) {
   if (!bookNav || index < 0) return;
@@ -75,6 +89,7 @@ if (book) {
 
   renderText(book.text);
   renderNav(books.indexOf(book));
+  renderBackLinks(books.indexOf(book));
 } else {
   document.title = "Book not found — Quantum Machine";
 

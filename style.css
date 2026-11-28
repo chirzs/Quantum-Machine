@@ -1157,3 +1157,118 @@ html.js body.is-leaving {
     transform: none !important;
   }
 }
+
+/* ============================================================
+   LIBRARY PAGES — the shelf is split into two pages
+   Page 1: books 1-8  ·  Page 2: books 9-16
+   ============================================================ */
+
+.library-page {
+  padding-top: 64px;
+  padding-bottom: 56px;
+}
+
+/* Current section in the top nav */
+nav a.is-current {
+  color: var(--ink);
+}
+
+nav a.is-current::after {
+  transform: scaleX(1);
+}
+
+/* Page chooser (top and bottom of each shelf) */
+.library-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 1080px;
+  margin: 0 auto 32px;
+}
+
+.library-pages-bottom {
+  margin: 34px auto 0;
+}
+
+.library-page-link {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 152px;
+  padding: 11px 22px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012));
+  color: var(--muted);
+  text-align: center;
+  text-decoration: none;
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease,
+    box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.library-page-link:hover {
+  color: var(--ink);
+  border-color: rgba(251, 113, 133, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -24px rgba(225, 29, 72, 0.9);
+}
+
+.library-page-link.is-active {
+  color: var(--ink);
+  border-color: rgba(251, 113, 133, 0.55);
+  background: linear-gradient(150deg, rgba(225, 29, 72, 0.3), rgba(159, 18, 57, 0.18));
+  box-shadow:
+    0 18px 36px -26px rgba(225, 29, 72, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.library-page-link:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: 3px;
+}
+
+.library-page-index {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+}
+
+.library-page-link.is-active .library-page-index {
+  color: #ffffff;
+}
+
+.library-page-range {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* The landing page is now a single screen on its own */
+.hero-landing {
+  padding-bottom: 140px;
+}
+
+@media (max-width: 700px) {
+  .library-page {
+    padding-top: 44px;
+  }
+
+  .library-page-link {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 12px;
+  }
+
+  .library-page-range {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-page-link {
+    transition: none;
+  }
+}

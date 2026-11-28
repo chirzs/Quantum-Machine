@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="landing-body">
 
   <!-- Parallax backdrop: three layers drifting at different speeds -->
   <div class="parallax" aria-hidden="true">
@@ -23,13 +23,13 @@
     <a class="logo" href="index.html">QUANTUM<span>.</span></a>
 
     <nav>
-      <a href="index.html#home">Home</a>
-      <a href="index.html#library">Library</a>
+      <a href="index.html">Home</a>
+      <a href="library.html">Library</a>
       <a href="index.html#about">About</a>
     </nav>
   </header>
 
-  <main class="hero" id="home">
+  <main class="hero hero-landing" id="home">
     <div class="hero-inner" data-depth>
       <p class="hero-kicker">Quantum Machine</p>
 
@@ -41,47 +41,27 @@
       </p>
 
       <div class="hero-actions">
-        <a href="#library" class="btn">Enter the Library</a>
-        <a href="#about" class="btn btn-ghost">About the project</a>
+        <a href="library.html" class="btn">Enter the Library</a>
+        <a href="index.html#about" class="btn btn-ghost">About the project</a>
       </div>
     </div>
 
-    <a class="scroll-cue" href="#library" tabindex="-1" aria-hidden="true">
+    <a class="scroll-cue" href="library.html" tabindex="-1" aria-hidden="true">
       <span></span>
-      Scroll
+      Library
     </a>
   </main>
-
-  <section class="library" id="library">
-    <div class="library-head" data-reveal>
-      <h2>The <span>Library</span></h2>
-      <p>Pick a book from the shelf. Each one opens on its own page.</p>
-    </div>
-
-    <div class="shelf" id="shelf" data-reveal>
-      <!-- Shimmer placeholders: replaced with the real cards once the shelf loads -->
-      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
-      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
-      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
-      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
-      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
-      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
-      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
-      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
-    </div>
-
-    <p class="shelf-note" data-reveal>
-      <span id="book-count">0</span> books on the shelf.
-    </p>
-  </section>
 
   <footer id="about">
     © <span id="year"></span> Quantum Machine.
     All rights reserved.
   </footer>
 
-  <script src="books.js"></script>
-  <script src="script.js"></script>
   <script src="fx.js"></script>
+  <script>
+    // Current year
+    const year = document.querySelector("#year");
+    if (year) year.textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>

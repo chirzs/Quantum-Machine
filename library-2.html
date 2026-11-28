@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>The Library — Page 2 — Quantum Machine</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e11d48' d='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="library-body" data-shelf="2">
+
+  <!-- Parallax backdrop: three layers drifting at different speeds -->
+  <div class="parallax" aria-hidden="true">
+    <div class="pl pl-far" data-parallax="0.06"></div>
+    <div class="pl pl-mid" data-parallax="0.12"></div>
+    <div class="pl pl-near" data-parallax="0.22"></div>
+  </div>
+
+  <header>
+    <a class="logo" href="index.html">QUANTUM<span>.</span></a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="library-2.html" class="is-current">Library</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </header>
+
+  <main class="library library-page" id="library">
+    <div class="library-head" data-reveal>
+      <h2>The <span>Library</span></h2>
+      <p>Pick a book from the shelf. Each one opens on its own page.</p>
+    </div>
+
+    <nav class="library-pages" aria-label="Library pages" data-reveal>
+      <a class="library-page-link" href="library.html">
+        <span class="library-page-index">Page 1</span>
+        <span class="library-page-range">Books 1–8</span>
+      </a>
+      <a class="library-page-link is-active" href="library-2.html" aria-current="page">
+        <span class="library-page-index">Page 2</span>
+        <span class="library-page-range">Books 9–16</span>
+      </a>
+    </nav>
+
+    <div class="shelf" id="shelf" data-reveal>
+      <!-- Shimmer placeholders: replaced with the real cards once the shelf loads -->
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+      <div class="book-skeleton" aria-hidden="true"><span class="sk-bar sk-title"></span><span class="sk-bar sk-author"></span></div>
+    </div>
+
+    <p class="shelf-note" data-reveal>
+      Showing <span id="book-range">books 9–16</span> · <span id="book-count">0</span> books on this shelf.
+    </p>
+
+    <nav class="library-pages library-pages-bottom" aria-label="Library pages" data-reveal>
+      <a class="library-page-link" href="library.html">
+        <span class="library-page-index">Page 1</span>
+        <span class="library-page-range">Books 1–8</span>
+      </a>
+      <a class="library-page-link is-active" href="library-2.html" aria-current="page">
+        <span class="library-page-index">Page 2</span>
+        <span class="library-page-range">Books 9–16</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer id="about">
+    © <span id="year"></span> Quantum Machine.
+    All rights reserved.
+  </footer>
+
+  <script src="books.js"></script>
+  <script src="library.js"></script>
+  <script src="fx.js"></script>
+</body>
+</html>
