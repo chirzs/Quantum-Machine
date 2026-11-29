@@ -1,21 +1,51 @@
-/* QUANTUM MACHINE — BLACK & RED, WITH STAR DECORATION */
+/* QUANTUM MACHINE — DUAL ACCENT: ELECTRIC BLUE + CRIMSON ON BLACK/NAVY */
 
 :root {
-  --bg: #060406;
-  --bg-soft: #0c0608;
-  --panel: #12080b;
-  --ink: #fff4f5;
-  --muted: #b09aa0;
-  --line: rgba(255, 255, 255, 0.08);
-  --red: #e11d48;
-  --red-bright: #fb7185;
-  --red-deep: #9f1239;
+  /* Dual accent: electric blue and crimson, used independently.
+     Violet exists only where the two lights meet or overlap. */
+  --blue: #087dff;
+  --blue-bright: #6fb4ff;
+  --blue-deep: #0449a8;
+  --blue-rgb: 8, 125, 255;
+  --blue-bright-rgb: 111, 180, 255;
+  --blue-deep-rgb: 4, 73, 168;
+
+  --crimson: #ff244d;
+  --crimson-bright: #ff6b8a;
+  --crimson-deep: #b00d31;
+  --crimson-rgb: 255, 36, 77;
+  --crimson-bright-rgb: 255, 107, 138;
+  --crimson-deep-rgb: 176, 13, 49;
+
+  --violet: #923dff;
+  --violet-rgb: 146, 61, 255;
+
+  /* Dark black with a deep navy cast */
+  --bg: #04060f;
+  --bg-soft: #060b1a;
+  --panel: #08101f;
+  --ink: #f2f6ff;
+  --muted: #93a3c0;
+  --line: rgba(148, 178, 255, 0.12);
+
+  /* Primary accent = crimson, secondary = electric blue. The --red*
+     aliases stay so every existing rule follows the pair. */
+  --red: var(--crimson);
+  --red-bright: var(--crimson-bright);
+  --red-deep: var(--crimson-deep);
+  --accent-rgb: var(--crimson-rgb);
+  --accent-bright-rgb: var(--crimson-bright-rgb);
+  --accent-deep-rgb: var(--crimson-deep-rgb);
+  --accent-2: var(--blue);
+  --accent-2-rgb: var(--blue-rgb);
+  --accent-2-bright-rgb: var(--blue-bright-rgb);
+  --accent-2-deep-rgb: var(--blue-deep-rgb);
+  --mix: var(--violet);
+  --mix-rgb: var(--violet-rgb);
+
   /* Tint of the settings panel glass, per colour theme */
-  --glass-rgb: 26, 18, 24;
-  --glass-rgb-deep: 9, 6, 10;
-  --accent-rgb: 225, 29, 72;
-  --accent-bright-rgb: 251, 113, 133;
-  --accent-deep-rgb: 159, 18, 57;
+  --glass-rgb: 12, 18, 36;
+  --glass-rgb-deep: 5, 8, 20;
   --on-accent: #ffffff;
   --glow: rgba(var(--accent-rgb), 0.55);
   --radius: 14px;
@@ -30,14 +60,25 @@
 
 html {
   scroll-behavior: smooth;
+  min-height: 100%;
+  /* Paint the root as well as the body: fast scrolling never flashes white */
+  background-color: var(--bg);
+  overscroll-behavior-y: none;
 }
 
 body {
-  background:
-    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(var(--accent-rgb), 0.26), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 12% 108%, rgba(var(--accent-deep-rgb), 0.28), transparent 70%),
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 70% 52% at 6% -6%, rgba(var(--accent-2-rgb), 0.24), transparent 66%),
+    radial-gradient(ellipse 66% 48% at 96% 2%, rgba(var(--accent-rgb), 0.22), transparent 66%),
+    /* violet only where the blue and crimson lights cross */
+    radial-gradient(ellipse 54% 34% at 50% 16%, rgba(var(--mix-rgb), 0.14), transparent 72%),
+    radial-gradient(ellipse 62% 42% at 14% 110%, rgba(var(--accent-2-deep-rgb), 0.26), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 92% 106%, rgba(var(--accent-deep-rgb), 0.24), transparent 70%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
   background-attachment: fixed;
+  background-repeat: no-repeat;
+  overscroll-behavior-y: none;
   color: var(--ink);
   font-family: var(--font);
   font-size: 16px;
@@ -62,12 +103,12 @@ body::after {
 body::before {
   background-image:
     radial-gradient(1.5px 1.5px at 12% 18%, #ffffff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 28% 62%, var(--red-bright) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 28% 62%, var(--blue-bright) 50%, transparent 51%),
     radial-gradient(1px 1px at 41% 12%, #ffffff 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 57% 78%, var(--red-bright) 50%, transparent 51%),
     radial-gradient(1px 1px at 66% 34%, #ffffff 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 74% 8%, #ffffff 50%, transparent 51%),
-    radial-gradient(1px 1px at 83% 55%, var(--red-bright) 50%, transparent 51%),
+    radial-gradient(1px 1px at 83% 55%, var(--blue-bright) 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 92% 24%, #ffffff 50%, transparent 51%),
     radial-gradient(1px 1px at 6% 88%, #ffffff 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 48% 95%, #ffffff 50%, transparent 51%),
@@ -81,9 +122,9 @@ body::before {
 body::after {
   background-image:
     radial-gradient(2.5px 2.5px at 18% 30%, #ffffff 50%, transparent 51%),
-    radial-gradient(2px 2px at 62% 58%, var(--red-bright) 50%, transparent 51%),
+    radial-gradient(2px 2px at 62% 58%, var(--blue-bright) 50%, transparent 51%),
     radial-gradient(2.5px 2.5px at 86% 82%, #ffffff 50%, transparent 51%),
-    radial-gradient(2px 2px at 35% 82%, var(--red) 50%, transparent 51%),
+    radial-gradient(2px 2px at 35% 82%, var(--violet) 50%, transparent 51%),
     radial-gradient(1.8px 1.8px at 71% 16%, #ffffff 50%, transparent 51%);
   animation: twinkle 9s ease-in-out infinite alternate-reverse;
 }
@@ -103,7 +144,7 @@ header {
   align-items: center;
   padding: 18px 8%;
   border-bottom: 1px solid var(--line);
-  background: rgba(8, 4, 6, 0.6);
+  background: rgba(5, 11, 26, 0.66);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
 }
@@ -363,7 +404,7 @@ nav a:hover::after {
   border-radius: var(--radius);
   background:
     radial-gradient(ellipse 90% 70% at 100% 0%, rgba(var(--accent-rgb), 0.18), transparent 65%),
-    linear-gradient(160deg, var(--panel), #090406 70%);
+    linear-gradient(160deg, var(--panel), #070b18 70%);
   overflow: hidden;
   transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
@@ -518,7 +559,7 @@ nav a:hover::after {
   padding: 16px 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(160deg, var(--panel), #090406 70%);
+  background: linear-gradient(160deg, var(--panel), #070b18 70%);
   color: var(--ink);
   text-decoration: none;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
@@ -1287,28 +1328,35 @@ nav a.is-current::after {
    ============================================================ */
 
 /* --- Palettes --- */
-:root[data-theme="purple"] {
-  --bg: #06040b;
-  --bg-soft: #0a0614;
-  --panel: #100a1a;
-  --glass-rgb: 24, 16, 36;
-  --glass-rgb-deep: 10, 6, 18;
-  --ink: #f7f2ff;
-  --muted: #ab9cbd;
-  --red: #8b5cf6;
-  --red-bright: #d8b4fe;
-  --red-deep: #5b21b6;
-  --accent-rgb: 139, 92, 246;
-  --accent-bright-rgb: 216, 180, 254;
-  --accent-deep-rgb: 91, 33, 182;
+:root[data-theme="orangeblue"] {
+  --bg: #06060f;
+  --bg-soft: #0a0a1c;
+  --panel: #140b1c;
+  --glass-rgb: 30, 17, 38;
+  --glass-rgb-deep: 10, 7, 20;
+  --ink: #fff5ec;
+  --muted: #bda9a8;
+  --red: #ff6b1a;
+  --red-bright: #ffab6b;
+  --red-deep: #b93d05;
+  --accent-rgb: 255, 107, 26;
+  --accent-bright-rgb: 255, 171, 107;
+  --accent-deep-rgb: 185, 61, 5;
+  --accent-2: #087dff;
+  --accent-2-rgb: 8, 125, 255;
+  --accent-2-bright-rgb: 111, 180, 255;
+  --accent-2-deep-rgb: 4, 73, 168;
+  --mix: #923dff;
+  --mix-rgb: 146, 61, 255;
+  --on-accent: #1b0b03;
 }
 
 :root[data-theme="white"] {
-  --bg: #040405;
-  --bg-soft: #0b0b0e;
-  --panel: #121216;
-  --glass-rgb: 26, 26, 30;
-  --glass-rgb-deep: 10, 10, 13;
+  --bg: #04060c;
+  --bg-soft: #070c18;
+  --panel: #0d121f;
+  --glass-rgb: 20, 26, 40;
+  --glass-rgb-deep: 6, 9, 18;
   --ink: #ffffff;
   --muted: #a5a5b0;
   --red: #d4d4d8;
@@ -1320,20 +1368,26 @@ nav a.is-current::after {
   --on-accent: #08080a;
 }
 
-:root[data-theme="orange"] {
-  --bg: #0a0503;
-  --bg-soft: #120806;
-  --panel: #180b06;
-  --glass-rgb: 34, 17, 10;
-  --glass-rgb-deep: 13, 7, 4;
-  --ink: #fff6ef;
-  --muted: #c2a396;
-  --red: #f97316;
-  --red-bright: #fdba74;
-  --red-deep: #c2410c;
-  --accent-rgb: 249, 115, 22;
-  --accent-bright-rgb: 253, 186, 116;
-  --accent-deep-rgb: 194, 65, 12;
+:root[data-theme="pink"] {
+  --bg: #07050f;
+  --bg-soft: #0b0718;
+  --panel: #120a1d;
+  --glass-rgb: 30, 15, 40;
+  --glass-rgb-deep: 10, 6, 20;
+  --ink: #fff2f8;
+  --muted: #bfa3b8;
+  --red: #ff4d9d;
+  --red-bright: #ff9ac4;
+  --red-deep: #b31563;
+  --accent-rgb: 255, 77, 157;
+  --accent-bright-rgb: 255, 154, 196;
+  --accent-deep-rgb: 179, 21, 99;
+  --accent-2: #087dff;
+  --accent-2-rgb: 8, 125, 255;
+  --accent-2-bright-rgb: 111, 180, 255;
+  --accent-2-deep-rgb: 4, 73, 168;
+  --mix: #923dff;
+  --mix-rgb: 146, 61, 255;
 }
 
 /* --- The black hole: a Gargantua-style lensed accretion disk --- */
@@ -1579,11 +1633,11 @@ nav a.is-current::after {
 
 /* --- Extra palettes --- */
 :root[data-theme="green"] {
-  --bg: #020906;
-  --bg-soft: #04130c;
-  --panel: #07170f;
-  --glass-rgb: 8, 30, 20;
-  --glass-rgb-deep: 3, 14, 9;
+  --bg: #03080b;
+  --bg-soft: #04101a;
+  --panel: #06141c;
+  --glass-rgb: 9, 28, 30;
+  --glass-rgb-deep: 3, 11, 18;
   --ink: #f0fff7;
   --muted: #8fb6a1;
   --red: #22c55e;
@@ -1596,48 +1650,24 @@ nav a.is-current::after {
 }
 
 :root[data-theme="navy"] {
-  --bg: #02040d;
-  --bg-soft: #050b1c;
-  --panel: #070f24;
-  --glass-rgb: 9, 19, 42;
-  --glass-rgb-deep: 3, 7, 18;
+  --bg: #02060f;
+  --bg-soft: #040c1e;
+  --panel: #061227;
+  --glass-rgb: 9, 22, 46;
+  --glass-rgb-deep: 3, 8, 20;
   --ink: #eef4ff;
-  --muted: #8f9fc4;
-  --red: #2563eb;
-  --red-bright: #93c5fd;
-  --red-deep: #1e3a8a;
-  --accent-rgb: 37, 99, 235;
-  --accent-bright-rgb: 147, 197, 253;
-  --accent-deep-rgb: 30, 58, 138;
-}
-
-/* Red and blue meeting in the middle, where they turn purple */
-:root[data-theme="merge"] {
-  --bg: #050310;
-  --bg-soft: #0a0618;
-  --panel: #0e0920;
-  --glass-rgb: 22, 14, 44;
-  --glass-rgb-deep: 9, 6, 22;
-  --ink: #f4f0ff;
-  --muted: #a99ac4;
-  --red: #8b5cf6;
-  --red-bright: #d8b4fe;
-  --red-deep: #4c1d95;
-  --accent-rgb: 139, 92, 246;
-  --accent-bright-rgb: 216, 180, 254;
-  --accent-deep-rgb: 76, 29, 149;
-  --mix-a: 239, 68, 68;
-  --mix-b: 59, 130, 246;
-}
-
-:root[data-theme="merge"] body {
-  background:
-    radial-gradient(ellipse 60% 45% at 4% 6%, rgba(var(--mix-a), 0.3), transparent 66%),
-    radial-gradient(ellipse 60% 45% at 96% 8%, rgba(var(--mix-b), 0.3), transparent 66%),
-    radial-gradient(ellipse 55% 40% at 50% 32%, rgba(var(--accent-rgb), 0.24), transparent 72%),
-    radial-gradient(ellipse 60% 40% at 12% 108%, rgba(var(--accent-deep-rgb), 0.28), transparent 70%),
-    linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
-  background-attachment: fixed;
+  --muted: #8fa3c8;
+  --red: #087dff;
+  --red-bright: #6fb4ff;
+  --red-deep: #0449a8;
+  --accent-rgb: 8, 125, 255;
+  --accent-bright-rgb: 111, 180, 255;
+  --accent-deep-rgb: 4, 73, 168;
+  --accent-2: #ff244d;
+  --accent-2-rgb: 255, 36, 77;
+  --accent-2-bright-rgb: 255, 107, 138;
+  --accent-2-deep-rgb: 176, 13, 49;
+  --glass-rgb: 10, 24, 50;
 }
 
 /* --- Navigation: moving liquid glass pills --- */
@@ -1929,35 +1959,41 @@ body.settings-open .settings-backdrop {
   box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45), 0 4px 10px -6px #000;
 }
 
+/* Each swatch is two accents with their hand-off colour between them */
 .swatch-red {
-  background: radial-gradient(circle at 32% 28%, #ffd9df, #e11d48 58%, #6d0f24);
+  background:
+    radial-gradient(circle at 50% 50%, #923dff 0 15%, rgba(146, 61, 255, 0) 33%),
+    linear-gradient(90deg, #ff244d 0 42%, #923dff 50%, #087dff 58% 100%);
 }
 
-.swatch-purple {
-  background: radial-gradient(circle at 32% 28%, #ede9fe, #8b5cf6 58%, #3b0f7a);
+.swatch-orangeblue {
+  background:
+    radial-gradient(circle at 50% 50%, #923dff 0 15%, rgba(146, 61, 255, 0) 33%),
+    linear-gradient(90deg, #ff6b1a 0 42%, #923dff 50%, #087dff 58% 100%);
+}
+
+.swatch-pink {
+  background:
+    radial-gradient(circle at 50% 50%, #923dff 0 15%, rgba(146, 61, 255, 0) 33%),
+    linear-gradient(90deg, #ff4d9d 0 42%, #923dff 50%, #087dff 58% 100%);
 }
 
 .swatch-white {
-  background: radial-gradient(circle at 32% 28%, #ffffff, #d4d4d8 60%, #6b6b75);
-}
-
-.swatch-orange {
-  background: radial-gradient(circle at 32% 28%, #ffedd5, #f97316 58%, #7c2d12);
+  background:
+    radial-gradient(circle at 50% 50%, #923dff 0 15%, rgba(146, 61, 255, 0) 33%),
+    linear-gradient(90deg, #e9eefc 0 42%, #923dff 50%, #087dff 58% 100%);
 }
 
 .swatch-green {
-  background: radial-gradient(circle at 32% 28%, #dcfce7, #22c55e 58%, #14532d);
+  background:
+    radial-gradient(circle at 50% 50%, #923dff 0 15%, rgba(146, 61, 255, 0) 33%),
+    linear-gradient(90deg, #22c55e 0 42%, #923dff 50%, #087dff 58% 100%);
 }
 
 .swatch-navy {
-  background: radial-gradient(circle at 32% 28%, #dbeafe, #2563eb 58%, #172554);
-}
-
-/* Red on one side, blue on the other, purple where they meet */
-.swatch-merge {
   background:
-    radial-gradient(circle at 50% 50%, #a855f7 0 26%, rgba(168, 85, 247, 0.5) 34%, transparent 50%),
-    conic-gradient(from 200deg, #ef4444, #f472b6 26%, #a855f7 46%, #3b82f6 68%, #ef4444);
+    radial-gradient(circle at 50% 50%, #923dff 0 15%, rgba(146, 61, 255, 0) 33%),
+    linear-gradient(90deg, #087dff 0 42%, #923dff 50%, #ff244d 58% 100%);
 }
 
 .settings-hint {
@@ -2530,5 +2566,295 @@ button.folder {
 @media (prefers-reduced-motion: reduce) {
   .folder-read {
     animation: none;
+  }
+}
+
+/* ============================================================
+   DUAL ACCENT SYSTEM · ELECTRIC BLUE #087DFF + CRIMSON #FF244D
+   Blue and crimson are used independently on borders, buttons,
+   lights, particles and motion. Violet #923DFF appears only
+   where the two overlap, meet or hand off to each other.
+   ============================================================ */
+
+/* Root paint: the page never flashes white while scrolling fast */
+html,
+body {
+  background-color: var(--bg);
+}
+
+::selection {
+  background: rgba(var(--mix-rgb), 0.38);
+  color: #ffffff;
+}
+
+/* Header hairline: blue on the left, crimson on the right */
+header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(var(--accent-2-rgb), 0.72) 22%,
+    rgba(var(--mix-rgb), 0.68) 50%,
+    rgba(var(--accent-rgb), 0.72) 78%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Logo: an electric-blue star and a crimson-to-blue wordmark dot */
+.logo::before {
+  background: linear-gradient(135deg, var(--blue-bright), var(--blue) 46%, var(--violet));
+  filter: drop-shadow(0 0 7px rgba(var(--accent-2-rgb), 0.55));
+}
+
+.logo span {
+  background: linear-gradient(120deg, var(--crimson-bright) 0%, var(--violet) 52%, var(--blue-bright) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Navigation: blue underline that runs into crimson on hover */
+nav a::after {
+  background: linear-gradient(90deg, var(--accent-2), var(--mix), var(--red));
+}
+
+nav a:hover {
+  border-color: rgba(var(--accent-2-bright-rgb), 0.42);
+}
+
+/* The two hero stars carry one accent each */
+.hero::before {
+  background: linear-gradient(135deg, #ffffff, var(--blue-bright));
+  filter: drop-shadow(0 0 12px rgba(var(--accent-2-rgb), 0.6));
+}
+
+.hero::after {
+  background: linear-gradient(135deg, #ffffff, var(--red-bright));
+  filter: drop-shadow(0 0 12px rgba(var(--accent-rgb), 0.6));
+}
+
+/* Headings run white → crimson → violet → electric blue */
+.hero h1 span,
+.library-head h2 span,
+.book-heading {
+  background: linear-gradient(
+    112deg,
+    #ffffff 0%,
+    var(--red-bright) 38%,
+    var(--mix) 62%,
+    var(--blue-bright) 92%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primary button: crimson body, blue light on interaction */
+.btn {
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+  box-shadow:
+    0 10px 30px -12px rgba(var(--accent-rgb), 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.btn:hover {
+  box-shadow:
+    0 18px 40px -12px rgba(var(--accent-rgb), 0.8),
+    0 0 0 1px rgba(var(--accent-2-rgb), 0.55),
+    0 0 30px -8px rgba(var(--accent-2-rgb), 0.75);
+}
+
+.btn:focus-visible,
+.book:focus-visible,
+.theme-option:focus-visible,
+.folder:focus-visible {
+  outline: 2px solid var(--mix);
+  outline-offset: 3px;
+}
+
+/* Ghost button: electric blue at rest */
+.btn-ghost {
+  background: rgba(var(--accent-2-rgb), 0.09);
+  border-color: rgba(var(--accent-2-rgb), 0.4);
+  color: #eaf2ff;
+}
+
+.btn-ghost:hover {
+  background: rgba(var(--accent-2-rgb), 0.14);
+  border-color: rgba(var(--mix-rgb), 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 20px 40px -24px rgba(var(--accent-2-rgb), 0.85);
+}
+
+.btn-ghost::after {
+  background: var(--accent-2-bright);
+}
+
+/* Library cards: blue rim, crimson light, violet only on the hand-off */
+.book {
+  border-color: rgba(var(--accent-2-rgb), 0.18);
+  background:
+    radial-gradient(ellipse 80% 62% at 0% 100%, rgba(var(--accent-2-rgb), 0.16), transparent 62%),
+    radial-gradient(ellipse 90% 70% at 100% 0%, rgba(var(--accent-rgb), 0.16), transparent 65%),
+    linear-gradient(160deg, var(--panel), #070b18 70%);
+}
+
+.book:hover {
+  border-color: rgba(var(--mix-rgb), 0.55);
+  box-shadow:
+    0 22px 45px -22px rgba(var(--accent-rgb), 0.85),
+    0 0 0 1px rgba(var(--accent-2-rgb), 0.32);
+}
+
+.book-spine {
+  background: linear-gradient(180deg, var(--blue) 0%, var(--violet) 48%, var(--crimson) 100%);
+  box-shadow: 0 0 18px rgba(var(--accent-2-rgb), 0.35);
+}
+
+.book::after {
+  background: linear-gradient(135deg, #ffffff, var(--blue-bright));
+}
+
+.book-author {
+  color: rgba(var(--accent-2-bright-rgb), 0.85);
+}
+
+/* Folder drawers: blue edge at rest, crimson once opened */
+.folder {
+  border-color: rgba(var(--accent-2-rgb), 0.2);
+}
+
+.folder:hover {
+  border-color: rgba(var(--accent-2-bright-rgb), 0.5);
+  box-shadow: 0 20px 44px -30px rgba(var(--accent-2-rgb), 0.9);
+}
+
+.folder[aria-expanded="true"] {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  box-shadow: 0 20px 44px -26px rgba(var(--accent-rgb), 0.8);
+}
+
+.folder-arrow {
+  color: var(--accent-2-bright);
+}
+
+.folder-count {
+  border-color: rgba(var(--accent-2-rgb), 0.35);
+}
+
+.folder-read {
+  border-color: rgba(var(--mix-rgb), 0.26);
+}
+
+/* Opening a folder is an interaction boundary: blue into crimson */
+.folder[aria-expanded="true"] .folder-arrow {
+  color: var(--red-bright);
+}
+
+/* Black hole: electric-blue lensing light, crimson disk, violet seam where
+   the disk meets the photon halo. The photon ring itself stays white-gold. */
+.bh-stop-deep {
+  stop-color: rgba(var(--accent-2-deep-rgb), 0.95);
+}
+
+.bh-stroke-accent {
+  stroke: rgba(var(--accent-2-rgb), 0.6);
+}
+
+.bh-stroke-halo {
+  stroke: rgba(var(--mix-rgb), 0.5);
+}
+
+.bh-glow {
+  filter: drop-shadow(0 0 18px rgba(var(--accent-2-rgb), 0.35));
+}
+
+/* Constellations: blue lines, blue and crimson stars */
+.c-line {
+  stroke: rgba(var(--accent-2-bright-rgb), 0.38);
+}
+
+.c-star--blue {
+  fill: var(--blue-bright);
+}
+
+.c-star--accent {
+  fill: var(--red-bright);
+}
+
+/* Shooting stars and floating stars alternate between the two accents */
+.deco-star-b,
+.deco-star-d {
+  background: linear-gradient(135deg, #ffffff, var(--blue-bright));
+  filter: drop-shadow(0 0 10px rgba(var(--accent-2-rgb), 0.6));
+}
+
+.deco-shoot-a {
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-2-bright-rgb), 0.95), transparent);
+}
+
+.deco-shoot-b {
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-bright-rgb), 0.95), transparent);
+}
+
+/* Settings panel: crimson label, blue controls, violet only on focus */
+.settings-panel {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(var(--accent-2-rgb), 0.22),
+    0 40px 80px -40px #000;
+}
+
+.settings-toggle:hover {
+  border-color: rgba(var(--accent-2-bright-rgb), 0.5);
+}
+
+/* Creator's TikTok button, under all the colour options */
+.settings-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border: 1px solid rgba(var(--accent-2-rgb), 0.45);
+  border-radius: 12px;
+  background:
+    linear-gradient(120deg, rgba(var(--accent-2-rgb), 0.2), rgba(var(--mix-rgb), 0.16) 50%, rgba(var(--accent-rgb), 0.2));
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.settings-cta::after {
+  content: "↗";
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.settings-cta:hover {
+  transform: translateY(-1px);
+  border-color: rgba(var(--mix-rgb), 0.75);
+  box-shadow: 0 14px 28px -20px rgba(var(--accent-2-rgb), 0.9);
+}
+
+.settings-cta:focus-visible {
+  outline: 2px solid var(--mix);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-cta {
+    transition: none;
   }
 }

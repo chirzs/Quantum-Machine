@@ -1,8 +1,10 @@
 // QUANTUM MACHINE — settings, colour themes, black hole and constellations
 //
-// A gear button beside the navigation opens the settings panel, which holds
-// every palette: red (default), purple, white, orange, green, dark blue and
-// "red + blue" (red and blue blending into purple at the centre).
+// A gear button beside the navigation opens the settings panel. The site
+// identity is a dual accent: electric blue (#087dff) and crimson (#ff244d)
+// used independently, with violet (#923dff) appearing only where the two
+// overlap or hand off to each other. Further palettes (orange + blue, pink,
+// white, green, electric blue) keep the same two-accent structure.
 // The choice is saved and applied before the first paint by a tiny inline
 // script in each <head>. The black hole, its event horizon, the nav glass and
 // the constellations all take their colour from the same CSS variables.
@@ -11,14 +13,15 @@
   var STORAGE_KEY = "qm-theme";
 
   var THEMES = [
-    { id: "red", label: "Crimson" },
-    { id: "purple", label: "Purple" },
+    { id: "red", label: "Blue + Crimson" },
+    { id: "orangeblue", label: "Orange + Blue" },
+    { id: "pink", label: "Pink" },
     { id: "white", label: "White" },
-    { id: "orange", label: "Orange" },
     { id: "green", label: "Green" },
-    { id: "navy", label: "Dark blue" },
-    { id: "merge", label: "Red + Blue" }
+    { id: "navy", label: "Electric blue" }
   ];
+
+  var TIKTOK_URL = "https://www.tiktok.com/@chirzss?_r=1&_t=ZS-9BnfjKmx2py";
 
   var root = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -131,7 +134,9 @@
       '<div class="theme-grid" role="group" aria-labelledby="qm-settings-theme">' +
       options +
       "</div>" +
-      '<p class="settings-hint">Red + Blue blends the two accents and settles into purple at the centre.</p>' +
+      '<a class="settings-cta" href="' + TIKTOK_URL + '" target="_blank" rel="noopener noreferrer">' +
+      "Creator's TikTok account</a>" +
+      '<p class="settings-hint">Blue and crimson stay separate; the violet only shows where the two meet.</p>' +
       '<div class="settings-foot"><span class="settings-dot" aria-hidden="true"></span>Quantum Machine</div>';
 
     document.body.appendChild(backdrop);
@@ -379,7 +384,8 @@
       var dots = map.stars
         .map(function (star, index) {
           return (
-            '<circle class="c-star' + (index % 3 === 0 ? " c-star--accent" : "") +
+            '<circle class="c-star' +
+            (index % 3 === 0 ? " c-star--accent" : index % 3 === 1 ? " c-star--blue" : "") +
             '" cx="' + star[0] + '" cy="' + star[1] +
             '" r="' + (index % 3 === 0 ? 2 : 1.5) + '"/>'
           );
