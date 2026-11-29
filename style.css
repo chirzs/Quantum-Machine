@@ -1723,15 +1723,42 @@ nav a.is-current::after {
   --glass-rgb: 10, 24, 50;
 }
 
-/* Dark blue with gold: gold leads, dark blue answers, bronze where they meet */
-:root[data-theme="navygold"] {
-  --bg: #030b1c;
-  --bg-soft: #06142e;
+/* Dark blue on its own: one hue, no second colour, no third one */
+:root[data-theme="darkblue"] {
+  --bg: #030a18;
+  --bg-soft: #061530;
   --panel: #0a1c38;
   --glass-rgb: 10, 28, 56;
   --glass-rgb-deep: 3, 9, 20;
-  --ink: #f7f2e3;
-  --muted: #a8b4c9;
+  --ink: #eef4ff;
+  --muted: #9fb0cc;
+  --line: rgba(125, 178, 255, 0.16);
+  --red: #2f7ce0;
+  --red-bright: #7db2ff;
+  --red-deep: #12457f;
+  --accent-rgb: 47, 124, 224;
+  --accent-bright-rgb: 125, 178, 255;
+  --accent-deep-rgb: 18, 69, 127;
+  --accent-2: #7db2ff;
+  --accent-2-bright: #b3d4ff;
+  --accent-2-deep: #12457f;
+  --accent-2-rgb: 125, 178, 255;
+  --accent-2-bright-rgb: 179, 212, 255;
+  --accent-2-deep-rgb: 18, 69, 127;
+  --mix: #2f7ce0;
+  --mix-rgb: 47, 124, 224;
+  --on-accent: #04101f;
+}
+
+/* Gold on its own: one hue, no second colour, no third one */
+:root[data-theme="gold"] {
+  --bg: #0a0805;
+  --bg-soft: #141008;
+  --panel: #1a150c;
+  --glass-rgb: 28, 22, 10;
+  --glass-rgb-deep: 8, 6, 3;
+  --ink: #fbf6e8;
+  --muted: #b9ae95;
   --line: rgba(245, 196, 83, 0.16);
   --red: #f5c453;
   --red-bright: #ffe08a;
@@ -1739,14 +1766,14 @@ nav a.is-current::after {
   --accent-rgb: 245, 196, 83;
   --accent-bright-rgb: 255, 224, 138;
   --accent-deep-rgb: 184, 134, 11;
-  --accent-2: #12457f;
-  --accent-2-bright: #2a5c8f;
-  --accent-2-deep: #062a55;
-  --accent-2-rgb: 18, 69, 127;
-  --accent-2-bright-rgb: 42, 92, 143;
-  --accent-2-deep-rgb: 6, 42, 85;
-  --mix: #8a6f2e;
-  --mix-rgb: 138, 111, 46;
+  --accent-2: #ffe08a;
+  --accent-2-bright: #fff2c4;
+  --accent-2-deep: #b8860b;
+  --accent-2-rgb: 255, 224, 138;
+  --accent-2-bright-rgb: 255, 242, 196;
+  --accent-2-deep-rgb: 184, 134, 11;
+  --mix: #f5c453;
+  --mix-rgb: 245, 196, 83;
   --on-accent: #171205;
 }
 
@@ -2074,10 +2101,12 @@ body.settings-open .settings-backdrop {
     linear-gradient(90deg, #087dff 0 42%, #923dff 50%, #ff244d 58% 100%);
 }
 
-.swatch-navygold {
-  background:
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.5) 0 9%, rgba(255, 255, 255, 0) 26%),
-    linear-gradient(90deg, #ffe08a 0 40%, #f5c453 46%, #8a6f2e 51%, #12457f 58% 84%, #062a55 100%);
+.swatch-darkblue {
+  background: radial-gradient(circle at 32% 28%, #d6e8ff, #2f7ce0 58%, #0a2f5c);
+}
+
+.swatch-gold {
+  background: radial-gradient(circle at 32% 28%, #fff6d6, #f5c453 58%, #7a5a0f);
 }
 
 .settings-hint {
