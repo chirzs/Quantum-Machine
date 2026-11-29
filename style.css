@@ -37,6 +37,8 @@
   --accent-bright-rgb: var(--crimson-bright-rgb);
   --accent-deep-rgb: var(--crimson-deep-rgb);
   --accent-2: var(--blue);
+  --accent-2-bright: var(--blue-bright);
+  --accent-2-deep: var(--blue-deep);
   --accent-2-rgb: var(--blue-rgb);
   --accent-2-bright-rgb: var(--blue-bright-rgb);
   --accent-2-deep-rgb: var(--blue-deep-rgb);
@@ -103,12 +105,12 @@ body::after {
 body::before {
   background-image:
     radial-gradient(1.5px 1.5px at 12% 18%, #ffffff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 28% 62%, var(--blue-bright) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 28% 62%, var(--accent-2-bright) 50%, transparent 51%),
     radial-gradient(1px 1px at 41% 12%, #ffffff 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 57% 78%, var(--red-bright) 50%, transparent 51%),
     radial-gradient(1px 1px at 66% 34%, #ffffff 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 74% 8%, #ffffff 50%, transparent 51%),
-    radial-gradient(1px 1px at 83% 55%, var(--blue-bright) 50%, transparent 51%),
+    radial-gradient(1px 1px at 83% 55%, var(--accent-2-bright) 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 92% 24%, #ffffff 50%, transparent 51%),
     radial-gradient(1px 1px at 6% 88%, #ffffff 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 48% 95%, #ffffff 50%, transparent 51%),
@@ -122,9 +124,9 @@ body::before {
 body::after {
   background-image:
     radial-gradient(2.5px 2.5px at 18% 30%, #ffffff 50%, transparent 51%),
-    radial-gradient(2px 2px at 62% 58%, var(--blue-bright) 50%, transparent 51%),
+    radial-gradient(2px 2px at 62% 58%, var(--accent-2-bright) 50%, transparent 51%),
     radial-gradient(2.5px 2.5px at 86% 82%, #ffffff 50%, transparent 51%),
-    radial-gradient(2px 2px at 35% 82%, var(--violet) 50%, transparent 51%),
+    radial-gradient(2px 2px at 35% 82%, var(--mix) 50%, transparent 51%),
     radial-gradient(1.8px 1.8px at 71% 16%, #ffffff 50%, transparent 51%);
   animation: twinkle 9s ease-in-out infinite alternate-reverse;
 }
@@ -1343,6 +1345,8 @@ nav a.is-current::after {
   --accent-bright-rgb: 255, 171, 107;
   --accent-deep-rgb: 185, 61, 5;
   --accent-2: #087dff;
+  --accent-2-bright: #6fb4ff;
+  --accent-2-deep: #0449a8;
   --accent-2-rgb: 8, 125, 255;
   --accent-2-bright-rgb: 111, 180, 255;
   --accent-2-deep-rgb: 4, 73, 168;
@@ -1365,6 +1369,15 @@ nav a.is-current::after {
   --accent-rgb: 214, 214, 219;
   --accent-bright-rgb: 255, 255, 255;
   --accent-deep-rgb: 107, 107, 117;
+  --accent-2: #ffffff;
+  --accent-2-bright: #ffffff;
+  --accent-2-deep: #6b6b75;
+  --accent-2-rgb: 255, 255, 255;
+  --accent-2-bright-rgb: 255, 255, 255;
+  --accent-2-deep-rgb: 107, 107, 117;
+  --mix: #e4e4ea;
+  --mix-rgb: 228, 228, 234;
+  --line: rgba(255, 255, 255, 0.14);
   --on-accent: #08080a;
 }
 
@@ -1382,12 +1395,15 @@ nav a.is-current::after {
   --accent-rgb: 255, 77, 157;
   --accent-bright-rgb: 255, 154, 196;
   --accent-deep-rgb: 179, 21, 99;
-  --accent-2: #087dff;
-  --accent-2-rgb: 8, 125, 255;
-  --accent-2-bright-rgb: 111, 180, 255;
-  --accent-2-deep-rgb: 4, 73, 168;
-  --mix: #923dff;
-  --mix-rgb: 146, 61, 255;
+  --accent-2: #ff9ac4;
+  --accent-2-bright: #ffc4dc;
+  --accent-2-deep: #b31563;
+  --accent-2-rgb: 255, 154, 196;
+  --accent-2-bright-rgb: 255, 196, 220;
+  --accent-2-deep-rgb: 179, 21, 99;
+  --mix: #ff4d9d;
+  --mix-rgb: 255, 77, 157;
+  --line: rgba(255, 154, 196, 0.16);
 }
 
 /* --- The black hole: a Gargantua-style lensed accretion disk --- */
@@ -1646,7 +1662,42 @@ nav a.is-current::after {
   --accent-rgb: 34, 197, 94;
   --accent-bright-rgb: 134, 239, 172;
   --accent-deep-rgb: 21, 128, 61;
+  --accent-2: #86efac;
+  --accent-2-bright: #bbf7d0;
+  --accent-2-deep: #15803d;
+  --accent-2-rgb: 134, 239, 172;
+  --accent-2-bright-rgb: 187, 247, 208;
+  --accent-2-deep-rgb: 21, 128, 61;
+  --mix: #22c55e;
+  --mix-rgb: 34, 197, 94;
+  --line: rgba(134, 239, 172, 0.16);
   --on-accent: #04130a;
+}
+
+/* Plain crimson: one accent, no second colour and no violet seam */
+:root[data-theme="crimson"] {
+  --bg: #06040a;
+  --bg-soft: #0d0710;
+  --panel: #12090f;
+  --glass-rgb: 28, 15, 24;
+  --glass-rgb-deep: 9, 5, 10;
+  --ink: #fff3f5;
+  --muted: #b49aa3;
+  --line: rgba(255, 107, 138, 0.16);
+  --red: #ff244d;
+  --red-bright: #ff6b8a;
+  --red-deep: #b00d31;
+  --accent-rgb: 255, 36, 77;
+  --accent-bright-rgb: 255, 107, 138;
+  --accent-deep-rgb: 176, 13, 49;
+  --accent-2: #ff6b8a;
+  --accent-2-bright: #ffa8b8;
+  --accent-2-deep: #b00d31;
+  --accent-2-rgb: 255, 107, 138;
+  --accent-2-bright-rgb: 255, 168, 184;
+  --accent-2-deep-rgb: 176, 13, 49;
+  --mix: #ff244d;
+  --mix-rgb: 255, 36, 77;
 }
 
 :root[data-theme="navy"] {
@@ -1664,6 +1715,8 @@ nav a.is-current::after {
   --accent-bright-rgb: 111, 180, 255;
   --accent-deep-rgb: 4, 73, 168;
   --accent-2: #ff244d;
+  --accent-2-bright: #ff6b8a;
+  --accent-2-deep: #b00d31;
   --accent-2-rgb: 255, 36, 77;
   --accent-2-bright-rgb: 255, 107, 138;
   --accent-2-deep-rgb: 176, 13, 49;
@@ -1972,22 +2025,20 @@ body.settings-open .settings-backdrop {
     linear-gradient(90deg, #ff6b1a 0 42%, #923dff 50%, #087dff 58% 100%);
 }
 
+.swatch-crimson {
+  background: radial-gradient(circle at 32% 28%, #ffd9e0, #ff244d 58%, #6d0f24);
+}
+
 .swatch-pink {
-  background:
-    radial-gradient(circle at 50% 50%, #923dff 0 15%, rgba(146, 61, 255, 0) 33%),
-    linear-gradient(90deg, #ff4d9d 0 42%, #923dff 50%, #087dff 58% 100%);
+  background: radial-gradient(circle at 32% 28%, #ffe0ee, #ff4d9d 58%, #7a0f43);
 }
 
 .swatch-white {
-  background:
-    radial-gradient(circle at 50% 50%, #923dff 0 15%, rgba(146, 61, 255, 0) 33%),
-    linear-gradient(90deg, #e9eefc 0 42%, #923dff 50%, #087dff 58% 100%);
+  background: radial-gradient(circle at 32% 28%, #ffffff, #d4d4d8 60%, #6b6b75);
 }
 
 .swatch-green {
-  background:
-    radial-gradient(circle at 50% 50%, #923dff 0 15%, rgba(146, 61, 255, 0) 33%),
-    linear-gradient(90deg, #22c55e 0 42%, #923dff 50%, #087dff 58% 100%);
+  background: radial-gradient(circle at 32% 28%, #dcfce7, #22c55e 58%, #14532d);
 }
 
 .swatch-navy {
@@ -2608,12 +2659,12 @@ header::after {
 
 /* Logo: an electric-blue star and a crimson-to-blue wordmark dot */
 .logo::before {
-  background: linear-gradient(135deg, var(--blue-bright), var(--blue) 46%, var(--violet));
+  background: linear-gradient(135deg, var(--accent-2-bright), var(--accent-2) 46%, var(--mix));
   filter: drop-shadow(0 0 7px rgba(var(--accent-2-rgb), 0.55));
 }
 
 .logo span {
-  background: linear-gradient(120deg, var(--crimson-bright) 0%, var(--violet) 52%, var(--blue-bright) 100%);
+  background: linear-gradient(120deg, var(--red-bright) 0%, var(--mix) 52%, var(--accent-2-bright) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -2630,7 +2681,7 @@ nav a:hover {
 
 /* The two hero stars carry one accent each */
 .hero::before {
-  background: linear-gradient(135deg, #ffffff, var(--blue-bright));
+  background: linear-gradient(135deg, #ffffff, var(--accent-2-bright));
   filter: drop-shadow(0 0 12px rgba(var(--accent-2-rgb), 0.6));
 }
 
@@ -2648,7 +2699,7 @@ nav a:hover {
     #ffffff 0%,
     var(--red-bright) 38%,
     var(--mix) 62%,
-    var(--blue-bright) 92%
+    var(--accent-2-bright) 92%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -2714,12 +2765,12 @@ nav a:hover {
 }
 
 .book-spine {
-  background: linear-gradient(180deg, var(--blue) 0%, var(--violet) 48%, var(--crimson) 100%);
+  background: linear-gradient(180deg, var(--accent-2) 0%, var(--mix) 48%, var(--red) 100%);
   box-shadow: 0 0 18px rgba(var(--accent-2-rgb), 0.35);
 }
 
 .book::after {
-  background: linear-gradient(135deg, #ffffff, var(--blue-bright));
+  background: linear-gradient(135deg, #ffffff, var(--accent-2-bright));
 }
 
 .book-author {
@@ -2782,7 +2833,7 @@ nav a:hover {
 }
 
 .c-star--blue {
-  fill: var(--blue-bright);
+  fill: var(--accent-2-bright);
 }
 
 .c-star--accent {
@@ -2792,7 +2843,7 @@ nav a:hover {
 /* Shooting stars and floating stars alternate between the two accents */
 .deco-star-b,
 .deco-star-d {
-  background: linear-gradient(135deg, #ffffff, var(--blue-bright));
+  background: linear-gradient(135deg, #ffffff, var(--accent-2-bright));
   filter: drop-shadow(0 0 10px rgba(var(--accent-2-rgb), 0.6));
 }
 
