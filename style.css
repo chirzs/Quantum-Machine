@@ -1723,15 +1723,15 @@ nav a.is-current::after {
   --glass-rgb: 10, 24, 50;
 }
 
-/* Deep navy with gold: gold leads, navy answers, sand where they meet */
+/* Dark blue with gold: gold leads, dark blue answers, bronze where they meet */
 :root[data-theme="navygold"] {
-  --bg: #04080f;
-  --bg-soft: #071022;
-  --panel: #0a1526;
-  --glass-rgb: 12, 26, 46;
-  --glass-rgb-deep: 4, 9, 18;
+  --bg: #030b1c;
+  --bg-soft: #06142e;
+  --panel: #0a1c38;
+  --glass-rgb: 10, 28, 56;
+  --glass-rgb-deep: 3, 9, 20;
   --ink: #f7f2e3;
-  --muted: #a7b1c3;
+  --muted: #a8b4c9;
   --line: rgba(245, 196, 83, 0.16);
   --red: #f5c453;
   --red-bright: #ffe08a;
@@ -1739,14 +1739,14 @@ nav a.is-current::after {
   --accent-rgb: 245, 196, 83;
   --accent-bright-rgb: 255, 224, 138;
   --accent-deep-rgb: 184, 134, 11;
-  --accent-2: #2f7ce0;
-  --accent-2-bright: #7db2ff;
-  --accent-2-deep: #0b3d7f;
-  --accent-2-rgb: 47, 124, 224;
-  --accent-2-bright-rgb: 125, 178, 255;
-  --accent-2-deep-rgb: 11, 61, 127;
-  --mix: #b09a67;
-  --mix-rgb: 176, 154, 103;
+  --accent-2: #12457f;
+  --accent-2-bright: #2a5c8f;
+  --accent-2-deep: #062a55;
+  --accent-2-rgb: 18, 69, 127;
+  --accent-2-bright-rgb: 42, 92, 143;
+  --accent-2-deep-rgb: 6, 42, 85;
+  --mix: #8a6f2e;
+  --mix-rgb: 138, 111, 46;
   --on-accent: #171205;
 }
 
@@ -2076,8 +2076,8 @@ body.settings-open .settings-backdrop {
 
 .swatch-navygold {
   background:
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.55) 0 9%, rgba(255, 255, 255, 0) 26%),
-    linear-gradient(90deg, #ffe08a 0 38%, #f5c453 44%, #b09a67 50%, #2f7ce0 56% 82%, #0b3d7f 100%);
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.5) 0 9%, rgba(255, 255, 255, 0) 26%),
+    linear-gradient(90deg, #ffe08a 0 40%, #f5c453 46%, #8a6f2e 51%, #12457f 58% 84%, #062a55 100%);
 }
 
 .settings-hint {
