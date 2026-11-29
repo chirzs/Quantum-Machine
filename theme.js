@@ -15,6 +15,7 @@
   var THEMES = [
     { id: "red", label: "Blue + Crimson" },
     { id: "orangeblue", label: "Orange + Blue" },
+    { id: "navygold", label: "Navy + Gold" },
     { id: "crimson", label: "Crimson" },
     { id: "pink", label: "Pink" },
     { id: "white", label: "White" },
@@ -137,7 +138,7 @@
       "</div>" +
       '<a class="settings-cta" href="' + TIKTOK_URL + '" target="_blank" rel="noopener noreferrer">' +
       "Creator's TikTok account</a>" +
-      '<p class="settings-hint">Blue + Crimson and Orange + Blue blend only at their seam; Crimson, Pink, White and Green stay single.</p>' +
+      '<p class="settings-hint">Blue + Crimson, Orange + Blue and Navy + Gold blend only at their seam; Crimson, Pink, White and Green stay single.</p>' +
       '<div class="settings-foot"><span class="settings-dot" aria-hidden="true"></span>Quantum Machine</div>';
 
     document.body.appendChild(backdrop);
