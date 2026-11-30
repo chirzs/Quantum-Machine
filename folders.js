@@ -13,6 +13,12 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
+// Each folder can have its own read panel:
+//   name     — the folder title on the shelf
+//   note     — the small line under the title
+//   text     — (optional) its own paragraphs, shown when it opens.
+//              Leave it out and the folder falls back to PLACEHOLDER below.
+//   readNote — (optional) the small closing line of its read panel
 const FOLDERS = [
   { name: "First Light", note: "Where the machine wakes up" },
   { name: "Signals", note: "Readings, messages and static" },
@@ -50,7 +56,8 @@ function buildRead(folder, index) {
 
   const text = document.createElement("div");
   text.className = "book-text";
-  PLACEHOLDER.forEach((paragraph) => {
+  const paragraphs = folder.text && folder.text.length ? folder.text : PLACEHOLDER;
+  paragraphs.forEach((paragraph) => {
     const p = document.createElement("p");
     p.textContent = paragraph;
     text.append(p);
@@ -58,7 +65,8 @@ function buildRead(folder, index) {
 
   const note = document.createElement("p");
   note.className = "folder-read-note";
-  note.textContent = "Placeholder text — no real chapter has been filed here yet.";
+  note.textContent =
+    folder.readNote || "Placeholder text — no real chapter has been filed here yet.";
 
   panel.append(kicker, heading, meta, text, note);
 
