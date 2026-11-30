@@ -24,6 +24,7 @@ const PLACEHOLDER = [
   "This is placeholder text for the opening entry of the folder. The real chapter will be dropped in here once the manuscript is ready, so for now the page is only holding its place.",
   "Nothing here is final: the paragraphs are shaping the page so the measure, the spacing and the rhythm can be judged before the words arrive.",
   "Open a folder to read it in place, close it to put it back on the shelf. Every folder opens exactly the way the first book does."
+  "Bo black. -Wijoyo"
 ];
 
 const list = document.querySelector("#folders-list");
