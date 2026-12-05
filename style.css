@@ -1491,6 +1491,36 @@ nav a.is-current::after {
   50%      { opacity: 1; }
 }
 
+/* The band of plasma through the middle swells and settles */
+.bh-plane {
+  animation: bh-plane 14s ease-in-out infinite;
+}
+
+@keyframes bh-plane {
+  0%, 100% { opacity: 0.42; }
+  50%      { opacity: 0.72; }
+}
+
+/* Doppler beaming: the side sweeping towards us flares */
+.bh-beam {
+  animation: bh-beam 9s ease-in-out infinite;
+}
+
+@keyframes bh-beam {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.7; }
+}
+
+/* Matter sparks chasing each other around the shadow */
+.bh-orbit {
+  animation: bh-orbit 18s linear infinite;
+}
+
+@keyframes bh-orbit {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -64; }
+}
+
 /* The hole sits further out on inner pages so the text stays clear */
 .library-body .blackhole {
   top: 23%;
@@ -1622,6 +1652,9 @@ nav a.is-current::after {
   .bh-drift,
   .bh-glow,
   .bh-photon,
+  .bh-plane,
+  .bh-beam,
+  .bh-orbit,
   .bh-arc-far,
   .bh-arc-near,
   .deco-star,
@@ -2969,67 +3002,5 @@ nav a:hover {
 @media (prefers-reduced-motion: reduce) {
   .settings-cta {
     transition: none;
-  }
-}
-
-/* --- Procedural, theme-aware black hole --- */
-.bh-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 0 24px rgba(var(--accent-rgb), 0.2));
-}
-
-/* WebGL-less fallback: retain the event horizon and luminous disk. */
-.blackhole.bh-fallback::before,
-.blackhole.bh-fallback::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.blackhole.bh-fallback::before {
-  width: 90%;
-  height: 90%;
-  border-radius: 50%;
-  background: radial-gradient(circle, transparent 24%, rgba(var(--accent-rgb), 0.15) 29%, transparent 68%);
-  filter: blur(8px);
-  animation: bh-fallback-breathe 8s ease-in-out infinite;
-}
-
-.blackhole.bh-fallback::after {
-  width: 89%;
-  height: 28%;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse, #02030a 0 28%, transparent 30%),
-    conic-gradient(from 0deg, transparent 0deg, rgba(var(--accent-deep-rgb), .7) 32deg,
-      var(--accent-bright) 75deg, #fff3d2 98deg, var(--accent) 125deg,
-      rgba(var(--accent-rgb), .3) 180deg, transparent 230deg,
-      var(--accent-bright) 285deg, #fff3d2 310deg, transparent 360deg);
-  box-shadow: 0 0 24px rgba(var(--accent-rgb), .55), 0 0 56px rgba(var(--accent-2-rgb), .24);
-  -webkit-mask: radial-gradient(ellipse, transparent 0 24%, #000 31% 56%, transparent 66%);
-  mask: radial-gradient(ellipse, transparent 0 24%, #000 31% 56%, transparent 66%);
-  animation: bh-fallback-orbit 48s linear infinite;
-}
-
-@keyframes bh-fallback-orbit {
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-@keyframes bh-fallback-breathe {
-  0%, 100% { opacity: 0.65; }
-  50% { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bh-canvas,
-  .blackhole.bh-fallback::before,
-  .blackhole.bh-fallback::after {
-    filter: none;
-    animation: none;
   }
 }

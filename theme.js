@@ -238,213 +238,124 @@
   }
 
   // --- The black hole ---
-  // A procedural WebGL accretion disk with gravitational lensing, turbulent
-  // plasma and a thin photon ring. Its palette is read from CSS variables so
-  // it follows the same saved theme as the rest of the site.
+  // A hand-built SVG accretion disk: the far side is lensed up over the top
+  // of the shadow, the near side wraps in front of it, and a thin white-gold
+  // photon ring hugs the event horizon. Every colour is read from the accent
+  // variables, so the whole thing follows the chosen theme.
   function buildBlackHole() {
     var host = document.querySelector(".parallax") || document.body;
 
     var hole = document.createElement("div");
     hole.className = "blackhole";
     hole.setAttribute("aria-hidden", "true");
-    var canvas = document.createElement("canvas");
-    canvas.className = "bh-canvas";
-    canvas.setAttribute("aria-hidden", "true");
-    hole.appendChild(canvas);
+    hole.innerHTML =
+      '<div class="bh-drift">' +
+      '<svg class="bh-art" viewBox="0 0 400 400" aria-hidden="true" focusable="false">' +
+      "<defs>" +
+      '<radialGradient id="bhAura" cx="50%" cy="50%" r="50%">' +
+      '<stop offset="0" class="bh-stop-accent" stop-opacity="0.3"/>' +
+      '<stop offset="0.45" class="bh-stop-accent" stop-opacity="0.09"/>' +
+      '<stop offset="1" class="bh-stop-fade" stop-opacity="0"/>' +
+      "</radialGradient>" +
+      '<linearGradient id="bhDisk" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" class="bh-stop-fade"/>' +
+      '<stop offset="0.07" class="bh-stop-deep"/>' +
+      '<stop offset="0.2" class="bh-stop-accent"/>' +
+      '<stop offset="0.34" class="bh-stop-bright"/>' +
+      '<stop offset="0.44" class="bh-stop-hot"/>' +
+      '<stop offset="0.56" class="bh-stop-hot"/>' +
+      '<stop offset="0.66" class="bh-stop-bright"/>' +
+      '<stop offset="0.8" class="bh-stop-accent"/>' +
+      '<stop offset="0.93" class="bh-stop-deep"/>' +
+      '<stop offset="1" class="bh-stop-fade"/>' +
+      "</linearGradient>" +
+      '<linearGradient id="bhBeam" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" class="bh-stop-fade"/>' +
+      '<stop offset="0.2" class="bh-stop-hot"/>' +
+      '<stop offset="0.4" class="bh-stop-bright"/>' +
+      '<stop offset="0.62" class="bh-stop-accent"/>' +
+      '<stop offset="1" class="bh-stop-fade"/>' +
+      "</linearGradient>" +
+      '<linearGradient id="bhHotArc" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" class="bh-stop-fade"/>' +
+      '<stop offset="0.18" class="bh-stop-bright"/>' +
+      '<stop offset="0.5" class="bh-stop-hot"/>' +
+      '<stop offset="0.82" class="bh-stop-bright"/>' +
+      '<stop offset="1" class="bh-stop-fade"/>' +
+      "</linearGradient>" +
+      '<filter id="bhSoft" x="-40%" y="-40%" width="180%" height="180%">' +
+      '<feGaussianBlur stdDeviation="7"/>' +
+      "</filter>" +
+      '<filter id="bhSoftWide" x="-40%" y="-40%" width="180%" height="180%">' +
+      '<feGaussianBlur stdDeviation="16"/>' +
+      "</filter>" +
+      '<filter id="bhHalation" x="-50%" y="-50%" width="200%" height="200%">' +
+      '<feGaussianBlur stdDeviation="3.4" result="glow"/>' +
+      "<feMerge>" +
+      '<feMergeNode in="glow"/><feMergeNode in="glow"/>' +
+      '<feMergeNode in="SourceGraphic"/>' +
+      "</feMerge>" +
+      "</filter>" +
+      // Turbulent plasma: the disk edge frays into filaments
+      '<filter id="bhFray" x="-25%" y="-25%" width="150%" height="150%">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.014 0.2" numOctaves="2" seed="7" result="noise"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G"/>' +
+      '<feGaussianBlur stdDeviation="0.5"/>' +
+      "</filter>" +
+      "</defs>" +
+      // Ambient gravity glow
+      '<circle class="bh-glow" cx="200" cy="200" r="196" fill="url(#bhAura)"/>' +
+      // Far side of the disk, lifted by gravity up over the top of the shadow
+      '<g class="bh-arc-far">' +
+      '<path d="M 18 214 C 40 110 116 60 200 60 C 284 60 360 110 382 214" fill="none" ' +
+      'class="bh-stroke-accent" stroke-width="26" stroke-linecap="round" filter="url(#bhSoft)" opacity="0.4"/>' +
+      '<path d="M 30 210 C 52 122 124 72 200 72 C 276 72 348 122 370 210" fill="none" ' +
+      'stroke="url(#bhDisk)" stroke-width="14" stroke-linecap="round" filter="url(#bhSoft)" opacity="0.95"/>' +
+      '<path d="M 44 206 C 64 132 130 86 200 86 C 270 86 336 132 356 206" fill="none" ' +
+      'stroke="url(#bhDisk)" stroke-width="7" stroke-linecap="round" filter="url(#bhFray)" opacity="0.9"/>' +
+      '<path d="M 100 202 C 114 132 152 96 200 96 C 248 96 286 132 300 202" fill="none" ' +
+      'class="bh-stroke-hot" stroke-width="3" stroke-linecap="round" filter="url(#bhHalation)" opacity="0.9"/>' +
+      "</g>" +
+      // The disk plane, seen almost edge-on: a band of plasma through the middle
+      '<ellipse class="bh-plane" cx="200" cy="200" rx="176" ry="30" fill="none" ' +
+      'stroke="url(#bhDisk)" stroke-width="38" filter="url(#bhSoftWide)" opacity="0.5"/>' +
+      '<ellipse cx="200" cy="200" rx="174" ry="26" fill="none" ' +
+      'stroke="url(#bhDisk)" stroke-width="12" filter="url(#bhFray)" opacity="0.95"/>' +
+      '<ellipse cx="200" cy="200" rx="170" ry="22" fill="none" ' +
+      'stroke="url(#bhHotArc)" stroke-width="2.4" opacity="0.75"/>' +
+      // Doppler beaming: the side sweeping towards us burns brighter
+      '<ellipse class="bh-beam" cx="108" cy="200" rx="88" ry="18" fill="url(#bhBeam)" filter="url(#bhSoft)" opacity="0.55"/>' +
+      // Completely black event horizon, with a soft gravitational edge
+      '<circle cx="200" cy="200" r="86" fill="#000000"/>' +
+      '<circle cx="200" cy="200" r="86" fill="none" stroke="#000000" stroke-width="20" filter="url(#bhSoftWide)" opacity="0.85"/>' +
+      // The near side of the disk, wrapping in front of the bottom of the shadow
+      '<g class="bh-arc-near">' +
+      '<path d="M 18 206 A 182 32 0 0 1 382 206" fill="none" stroke="url(#bhDisk)" ' +
+      'stroke-width="30" stroke-linecap="round" filter="url(#bhSoftWide)" opacity="0.45"/>' +
+      // Clean the shadow again, so the soft oncoming glow never fogs it grey
+      '<circle cx="200" cy="200" r="86" fill="#000000"/>' +
+      '<path d="M 30 204 A 170 26 0 0 1 370 204" fill="none" stroke="url(#bhDisk)" ' +
+      'stroke-width="13" stroke-linecap="round" filter="url(#bhFray)" opacity="0.95"/>' +
+      '<path d="M 92 200 C 108 272 150 308 200 308 C 250 308 292 272 308 200" fill="none" ' +
+      'class="bh-stroke-hot" stroke-width="2.6" stroke-linecap="round" filter="url(#bhHalation)" opacity="0.85"/>' +
+      "</g>" +
+      // Matter sparks riding the disk
+      '<circle class="bh-orbit bh-stroke-hot" cx="200" cy="200" r="122" fill="none" ' +
+      'stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 30" opacity="0.5"/>' +
+      // The photon ring: thin, continuous, brightest, drawn last so the
+      // disk and the shadow can never hide or swallow it
+      '<g class="bh-photon">' +
+      '<circle cx="200" cy="200" r="91" fill="none" class="bh-stroke-halo" stroke-width="18" ' +
+      'filter="url(#bhSoft)" opacity="0.55"/>' +
+      '<circle cx="200" cy="200" r="89" fill="none" class="bh-stroke-hot" stroke-width="3" ' +
+      'filter="url(#bhHalation)"/>' +
+      '<circle cx="200" cy="200" r="87.5" fill="none" stroke="#ffffff" stroke-width="1.1" opacity="0.95"/>' +
+      '<circle cx="200" cy="200" r="92.5" fill="none" class="bh-stroke-accent" stroke-width="1" opacity="0.5"/>' +
+      "</g>" +
+      "</svg>" +
+      "</div>";
 
     host.appendChild(hole);
-
-    var gl;
-    try {
-      gl = canvas.getContext("webgl", { alpha: true, antialias: false, powerPreference: "low-power" }) ||
-        canvas.getContext("experimental-webgl");
-    } catch (err) {}
-    if (!gl) {
-      hole.classList.add("bh-fallback");
-      return hole;
-    }
-
-    var vertexSource =
-      "attribute vec2 aPosition; varying vec2 vUv;" +
-      "void main(){ vUv=aPosition*0.5+0.5; gl_Position=vec4(aPosition,0.0,1.0); }";
-    var fragmentSource = [
-      "precision highp float;",
-      "varying vec2 vUv; uniform vec2 uResolution; uniform float uTime;",
-      "uniform vec3 uAccent; uniform vec3 uBright; uniform vec3 uDeep; uniform vec3 uBlue;",
-      "float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }",
-      "float noise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);",
-      "return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y); }",
-      "float fbm(vec2 p){ return noise(p)*.56+noise(p*2.03)*.28+noise(p*4.11)*.12+noise(p*8.2)*.04; }",
-      "void main(){",
-      "vec2 p=(vUv-.5)*2.0; p.x*=uResolution.x/uResolution.y;",
-      "float t=uTime; float r=length(p); float a=atan(p.y,p.x);",
-      // Differential rotation shears the plasma faster near the event horizon.
-      "float orbit=t*(.10+.24/(r+.16));",
-      "float field=fbm(vec2(a*7.0-orbit*2.0, r*24.0-t*.72));",
-      "float swirl=fbm(vec2(p.x*12.0-t*.42, p.y*34.0+sin(p.x*11.0-t*.5)*2.4));",
-      "float shadowR=.225; float shadow=1.0-smoothstep(shadowR-.007,shadowR+.009,r);",
-      "float photon=exp(-pow((r-.237)/.009,2.0));",
-      "float photonEcho=exp(-pow((r-.251)/.006,2.0))*.19;",
-      "float halo=exp(-pow((r-.255)/.045,2.0))*.34;",
-      // The distant side of the disk bends over and under the event horizon.
-      "float ellipse=length(vec2(p.x/.73,(abs(p.y)-.285)/.205));",
-      "float arc=exp(-pow((ellipse-1.0)/(.034+field*.026),2.0));",
-      "float arcFine=exp(-pow((ellipse-1.13)/(.018+field*.012),2.0));",
-      "float arcMask=smoothstep(.17,.34,abs(p.x))*(1.0-smoothstep(.69,.77,abs(p.x)));",
-      "float diskY=sin(p.x*11.0-t*.65)*(.006+swirl*.012);",
-      "float inner=smoothstep(.235,.30,abs(p.x)); float outer=1.0-smoothstep(.67,.83,abs(p.x));",
-      "float diskWidth=.012+swirl*.031;",
-      "float stripe=exp(-pow((p.y-diskY)/diskWidth,2.0))*inner*outer;",
-      // Layered turbulence gives the disk fine filaments and broader hot knots.
-      "float turbulent=fbm(vec2(p.x*31.0-orbit*3.0,p.y*52.0+t*.35));",
-      "float filaments=fbm(vec2(a*18.0-orbit*4.0,r*75.0-t*1.2));",
-      "float hotspot=exp(-pow(length(p-vec2(cos(t*.42)*.39,sin(t*.42)*.095))/.055,2.0));",
-      "float emissive=arc*arcMask*(.36+turbulent*.92)+arcFine*arcMask*.26+stripe*(.48+turbulent*.92);",
-      "emissive*=.76+filaments*.55; emissive+=hotspot*.62;",
-      // Relativistic beaming makes the approaching (left) side much brighter.
-      "float doppler=.42+1.0*smoothstep(-.78,.30,-p.x);",
-      "vec3 hot=mix(uAccent,uBright,smoothstep(.48,.93,turbulent));",
-      "hot=mix(hot,vec3(1.0,.86,.67),pow(turbulent,4.0)*.78);",
-      "vec3 diskColor=mix(uDeep,hot,smoothstep(.03,.75,emissive))*doppler;",
-      "float glow=exp(-r*3.2)*.085;",
-      "vec3 color=uAccent*glow + diskColor*emissive*1.75;",
-      "color+=uBlue*(halo*.30+arc*arcMask*.13);",
-      // Black shadow, rim brightening, then the narrow white photon ring.
-      "color=mix(color,vec3(.001,.002,.006),shadow);",
-      "color+=uBright*(photon*.65+photonEcho*.28)+vec3(1.0,.91,.76)*photon*.82;",
-      "float vignette=1.0-smoothstep(.55,1.15,r); color*=vignette;",
-      "color=pow(max(color,0.0),vec3(.82));",
-      "gl_FragColor=vec4(color,clamp(max(max(color.r,color.g),color.b)*1.8,0.0,.96));",
-      "}"
-    ].join("\n");
-
-    function compile(type, source) {
-      var shader = gl.createShader(type);
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-        gl.deleteShader(shader);
-        return null;
-      }
-      return shader;
-    }
-
-    var vertex = compile(gl.VERTEX_SHADER, vertexSource);
-    var fragment = compile(gl.FRAGMENT_SHADER, fragmentSource);
-    if (!vertex || !fragment) {
-      hole.classList.add("bh-fallback");
-      return hole;
-    }
-
-    var program = gl.createProgram();
-    gl.attachShader(program, vertex);
-    gl.attachShader(program, fragment);
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      hole.classList.add("bh-fallback");
-      return hole;
-    }
-    gl.useProgram(program);
-
-    var buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
-    var position = gl.getAttribLocation(program, "aPosition");
-    gl.enableVertexAttribArray(position);
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-
-    var resolution = gl.getUniformLocation(program, "uResolution");
-    var time = gl.getUniformLocation(program, "uTime");
-    var accent = gl.getUniformLocation(program, "uAccent");
-    var bright = gl.getUniformLocation(program, "uBright");
-    var deep = gl.getUniformLocation(program, "uDeep");
-    var blue = gl.getUniformLocation(program, "uBlue");
-
-    function cssColor(name, fallback) {
-      var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-      var channels = value.split(",").map(Number);
-      return channels.length === 3 && channels.every(Number.isFinite)
-        ? channels.map(function (channel) { return channel / 255; })
-        : fallback;
-    }
-
-    function updatePalette() {
-      gl.useProgram(program);
-      gl.uniform3fv(accent, cssColor("--accent-rgb", [1,.14,.3]));
-      gl.uniform3fv(bright, cssColor("--accent-bright-rgb", [1,.42,.54]));
-      gl.uniform3fv(deep, cssColor("--accent-deep-rgb", [.69,.05,.19]));
-      gl.uniform3fv(blue, cssColor("--accent-2-rgb", [.03,.49,1]));
-    }
-    updatePalette();
-
-    var paletteObserver = new MutationObserver(updatePalette);
-    paletteObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-
-    var reduced = reduceMotion.matches;
-    var visible = true;
-    var start = performance.now();
-    var frame = 0;
-    // Keep the procedural effect light enough for phones while retaining a
-    // crisp result on high-density screens.
-    var pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
-    var lastRender = 0;
-
-    function resize() {
-      var rect = hole.getBoundingClientRect();
-      var w = Math.max(1, Math.min(512, Math.round(rect.width * pixelRatio)));
-      var h = Math.max(1, Math.min(512, Math.round(rect.height * pixelRatio)));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-        gl.viewport(0, 0, w, h);
-        gl.uniform2f(resolution, w, h);
-      }
-    }
-
-    function draw(now) {
-      frame = 0;
-      if (!visible || document.hidden || gl.isContextLost()) return;
-      if (!reduced && now - lastRender < 1000 / 30) {
-        frame = requestAnimationFrame(draw);
-        return;
-      }
-      lastRender = now;
-      resize();
-      gl.uniform1f(time, reduced ? 0 : (now - start) / 1000);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
-      if (!reduced) frame = requestAnimationFrame(draw);
-    }
-
-    function startDrawing() {
-      if (!frame && visible && !document.hidden && !reduced) frame = requestAnimationFrame(draw);
-      else if (reduced && visible && !document.hidden) draw(performance.now());
-    }
-
-    if ("IntersectionObserver" in window) {
-      var visibility = new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-        if (!visible && frame) {
-          cancelAnimationFrame(frame);
-          frame = 0;
-        }
-        if (visible) startDrawing();
-      });
-      visibility.observe(hole);
-    }
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden && frame) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-      }
-      else startDrawing();
-    });
-    window.addEventListener("resize", function () {
-      pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
-      resize();
-    }, { passive: true });
-
-    if (reduced) draw(performance.now());
-    else startDrawing();
     return hole;
   }
 
